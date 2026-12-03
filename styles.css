@@ -453,3 +453,18 @@ html { scroll-behavior: smooth; }
     transform: translateX(-3%);
   }
 }
+
+/* MVT-001 P2: fechamento do FAQ */
+.faq-final-action {
+  grid-column: 1 / -1;
+  padding-top: clamp(.75rem, 2vw, 1.5rem);
+  text-align: center;
+}
+.faq-final-action > p:first-child {
+  max-width: 34rem;
+  margin: 0 auto .9rem;
+  color: var(--forest);
+  font: clamp(1.3rem, 2.7vw, 2rem)/1.25 var(--serif);
+}
+.faq-final-action .button { min-height: 3.25rem; }
+.faq-final-action .plan-note { margin-top: .55rem; color: var(--muted); }
