@@ -555,3 +555,68 @@ html { scroll-behavior: smooth; }
 @media (max-width: 39.99rem) {
   .plans .plan-art { height: clamp(11.75rem, 48vw, 14.5rem); }
 }
+
+/* MVT-001 P4 — real-page previews, compact presentation */
+.demonstration .demo-example {
+  max-width: 60rem;
+  margin: clamp(.9rem, 2.5vw, 1.5rem) auto 0;
+  padding: .9rem 1.1rem;
+  border-left: 3px solid #b79557;
+  border-radius: 0 .3rem .3rem 0;
+  background: #eee4d1;
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.55;
+}
+.demonstration .demo-example strong { color: var(--forest); }
+.compact-product .nucleus-intro {
+  margin: -.45rem 0 1.15rem;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.compact-product .compact-nuclei {
+  align-items: stretch;
+  gap: .8rem;
+}
+.compact-product .nucleus {
+  display: grid;
+  grid-template-columns: clamp(5.25rem, 18vw, 7.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 2.2vw, 1.2rem);
+  padding: clamp(.75rem, 2vw, 1.1rem);
+  min-width: 0;
+}
+.compact-product .nucleus > .nucleus-preview {
+  grid-column: 1;
+  grid-row: auto;
+  align-self: center;
+  padding: .3rem;
+  border: 1px solid #d8ccb3;
+  border-radius: .25rem;
+  background: #ede4d0;
+}
+.compact-product .nucleus-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 1018;
+  object-fit: cover;
+  border: 1px solid #d4c6a9;
+  box-shadow: 0 3px 9px rgba(39, 34, 22, .12);
+}
+.compact-product .nucleus > .nucleus-copy {
+  grid-column: 2;
+  grid-row: auto;
+  min-width: 0;
+}
+.compact-product .nucleus-copy h3 { margin: 0; }
+.compact-product .nucleus-copy p { line-height: 1.45; font-size: .92rem; }
+.compact-product .nucleus-copy .availability { font-size: .79rem; margin-top: .55rem; }
+@media (min-width: 40rem) {
+  .compact-product .nucleus { grid-template-columns: clamp(5rem, 9vw, 6.75rem) minmax(0, 1fr); }
+}
+@media (max-width: 23rem) {
+  .compact-product .nucleus { grid-template-columns: 4.8rem minmax(0, 1fr); gap: .6rem; }
+  .compact-product .nucleus-copy h3 { font-size: 1.14rem; }
+  .compact-product .nucleus-copy p { font-size: .84rem; }
+}
