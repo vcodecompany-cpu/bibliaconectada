@@ -67,8 +67,41 @@ p + p { margin-top: .8rem; }
 .connections h3 { color: var(--forest); }
 .connections p { margin-top: .5rem; }
 .band { background: #efe6d2; }
-.benefits { display: grid; gap: .75rem 2rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.benefits li { padding: .8rem 0 .8rem 1rem; border-left: 2px solid #9b793c; }
+.benefits-section { background: var(--deep); color: var(--paper); }
+.benefits-section .section-heading { max-width: 49rem; margin-inline: auto; text-align: center; }
+.benefits-section .eyebrow { color: var(--gold); }
+.benefits-section .section-heading > p:not(.eyebrow) { color: #e8dfca; margin-inline: auto; }
+.benefits { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.benefits li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: .75rem;
+  padding: clamp(.95rem, 2vw, 1.55rem);
+  background: var(--forest);
+  border: 1px solid #c9ad7340;
+  border-radius: .375rem;
+}
+.benefits svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: .125rem;
+  color: var(--gold);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.benefits h3 { margin-bottom: .45rem; font-size: clamp(1.22rem, 2.4vw, 1.6rem); text-wrap: initial; }
+.benefits p { color: #e8dfca; font-size: .94rem; line-height: 1.5; }
+@media (min-width: 30rem) {
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefits li { grid-template-columns: minmax(0, 1fr); row-gap: .6rem; }
+}
+@media (min-width: 56rem) {
+  .benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+}
 .comparison { margin: 0; display: grid; gap: 1rem; }
 .comparison > div { border-top: 2px solid var(--gold); background: #eee4ce; padding: clamp(1rem, 3vw, 1.8rem); }
 .comparison > div + div { background: var(--forest); color: var(--paper); }
@@ -132,7 +165,6 @@ html { scroll-behavior: smooth; }
 .connections h4 { color: var(--forest); font: 1.35rem/1.2 var(--serif); margin: 0; }
 .example { margin-top: 1rem; padding: 1.2rem; background: #efe6d2; }
 .example h3 + p, .gallery-column > p { margin-block: .6rem; }
-.benefits h3 { margin-bottom: .5rem; }
 .comparison ul { margin: 0; padding-left: 1.2rem; }
 .closing { margin-top: 1.3rem; }
 .callout p:not(.price-note) { margin: .85rem auto 0; max-width: 55ch; }
