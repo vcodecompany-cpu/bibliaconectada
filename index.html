@@ -14,6 +14,17 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="checkout-config.js" defer></script>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    main > .section { padding-block: clamp(2.25rem, 5vw, 4rem); }
+    .compact-comparison { margin-top: clamp(1.5rem, 4vw, 3rem); }
+    .compact-comparison .comparison-card:not(.comparison-card-featured) { color: var(--ink); }
+    .compact-comparison .comparison-card-featured { border-color: var(--gold); }
+    .compact-nuclei { display: grid; gap: .75rem; }
+    .compact-product .nucleus { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--paper); }
+    .compact-product .nucleus h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+    .compact-product .nucleus .availability { color: #725426; }
+    @media (min-width: 40rem) { .compact-nuclei { grid-template-columns: repeat(2,minmax(0,1fr)); } .compact-nuclei > :last-child { grid-column: 1 / -1; } }
+  </style>
   <script src="page.js" defer></script>
 </head>
 <body>
@@ -152,8 +163,7 @@
         </li>
       </ul>
     </div>
-  </section>
-  <section class="section wrap comparison-section" aria-labelledby="comparativo">
+    <div class="wrap comparison-section compact-comparison" aria-labelledby="comparativo">
     <div class="section-heading">
       <p class="eyebrow">O diferencial da Bíblia Conectada</p>
       <h2 id="comparativo">Não estude apenas histórias isoladas. Entenda como elas se conectam.</h2>
@@ -181,31 +191,6 @@
         </ul>
       </article>
     </div>
-    <div class="comparison-method" aria-labelledby="comparison-method-title">
-      <h3 id="comparison-method-title">Método das 3 Conexões Bíblicas</h3>
-      <ol>
-        <li>
-          <span class="comparison-method-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><h4>Cronologia</h4><p>Quando aconteceu?</p></div>
-        </li>
-        <li>
-          <span class="comparison-method-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"/></svg></span>
-          <div><h4>Contexto</h4><p>Em qual contexto aconteceu?</p></div>
-        </li>
-        <li>
-          <span class="comparison-method-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/></svg></span>
-          <div><h4>Conexões</h4><p>Como se relaciona com outras passagens?</p></div>
-        </li>
-      </ol>
-      <p class="comparison-conclusion">Três conexões. Uma compreensão integrada das Escrituras.</p>
-    </div>
-  </section>
-  <section class="callout section" aria-labelledby="convite">
-    <div class="wrap">
-      <h2 id="convite">Comece hoje a compreender as conexões que existem nas Escrituras.</h2>
-      <p>Tenha um guia visual organizado para acompanhar seus próximos estudos bíblicos.</p>
-      <a class="button gold" href="#planos">QUERO COMEÇAR MEUS ESTUDOS <span aria-hidden="true">↘</span></a>
-      <p class="price-note">A partir de R$ 9,90.</p>
     </div>
   </section>
   <section class="section wrap audience" aria-labelledby="publico">
@@ -223,21 +208,16 @@
       <a class="button" href="#planos">QUERO ESTUDAR COM MAIS CLAREZA <span aria-hidden="true">↘</span></a>
     </div>
   </section>
-  <section class="band section" aria-labelledby="produto">
+  <section class="band section compact-product" aria-labelledby="produto">
     <div class="wrap">
       <div class="section-heading"><h2 id="produto">Uma jornada visual por toda a história bíblica.</h2><p>Cinco núcleos integrados ao guia Bíblia Conectada.</p></div>
-      <figure class="guide-spread">
-        <img src="assets/cronologia.webp" width="720" height="1018" alt="" loading="lazy">
-        <img src="assets/genesis.webp" width="720" height="1018" alt="" loading="lazy">
-        <img src="assets/conexoes.webp" width="720" height="1018" alt="" loading="lazy">
-        <img src="assets/geografia.webp" width="720" height="1018" alt="" loading="lazy">
-        <figcaption>Amostras do guia · Geografia exclusiva do Plano Completo</figcaption>
-      </figure>
-      <article class="nucleus"><div><h3>A Grande Linha do Tempo Bíblica</h3><p>Acompanhe os principais períodos e acontecimentos bíblicos, compreendendo sua sequência e as conexões entre os Testamentos.</p><p class="availability">Disponível nos dois planos.</p></div><div class="nucleus-art"><img src="assets/cronologia.webp" width="720" height="1018" loading="lazy" alt="Página demonstrativa: A Grande Linha do Tempo Bíblica"></div></article>
-      <article class="nucleus"><div><h3>Os 73 Livros da Bíblia Explicados</h3><p>Conheça a mensagem central, os personagens, os principais acontecimentos e o contexto de cada livro.</p><p>Inclui os 66 livros compartilhados pelas tradições católica e protestante, além de uma seção complementar dedicada ao cânone católico.</p><p class="availability">Disponível nos dois planos.</p></div><div class="nucleus-art"><img src="assets/genesis.webp" width="720" height="1018" loading="lazy" alt="Página demonstrativa: Os 73 Livros da Bíblia Explicados"></div></article>
-      <article class="nucleus"><div><h3>Mapas de Conexões Bíblicas</h3><p>Visualize como livros, personagens e acontecimentos se relacionam por meio de esquemas e referências bíblicas.</p><p class="availability">Conexões fundamentais nos dois planos. Conexões aprofundadas no Completo.</p></div><div class="nucleus-art"><img src="assets/conexoes.webp" width="720" height="1018" loading="lazy" alt="Página demonstrativa: Mapas de Conexões Bíblicas"></div></article>
-      <article class="nucleus"><div><h3>Personagens que Marcaram as Escrituras</h3><p>Conheça os principais personagens bíblicos, suas histórias, relações e participação nos acontecimentos das Escrituras.</p><p class="availability">Exclusivo do Plano Completo.</p></div><div class="nucleus-art"><img src="assets/personagens.webp" width="720" height="1018" loading="lazy" alt="Página demonstrativa: Personagens que Marcaram as Escrituras"></div></article>
-      <article class="nucleus"><div><h3>Geografia das Escrituras</h3><p>Explore mapas que ajudam a contextualizar os territórios, lugares e deslocamentos presentes nas narrativas bíblicas.</p><p class="availability">Exclusivo do Plano Completo.</p></div><div class="nucleus-art"><img src="assets/geografia.webp" width="720" height="1018" loading="lazy" alt="Página demonstrativa: Geografia das Escrituras"></div></article>
+      <div class="compact-nuclei">
+      <article class="nucleus"><div><h3>A Grande Linha do Tempo Bíblica</h3><p>Acompanhe os principais períodos e acontecimentos bíblicos, compreendendo sua sequência e as conexões entre os Testamentos.</p><p class="availability">Disponível nos dois planos.</p></div></article>
+      <article class="nucleus"><div><h3>Os 73 Livros da Bíblia Explicados</h3><p>Conheça a mensagem central, os personagens, os principais acontecimentos e o contexto de cada livro.</p><p>Inclui os 66 livros compartilhados pelas tradições católica e protestante, além de uma seção complementar dedicada ao cânone católico.</p><p class="availability">Disponível nos dois planos.</p></div></article>
+      <article class="nucleus"><div><h3>Mapas de Conexões Bíblicas</h3><p>Visualize como livros, personagens e acontecimentos se relacionam por meio de esquemas e referências bíblicas.</p><p class="availability">Conexões fundamentais nos dois planos. Conexões aprofundadas no Completo.</p></div></article>
+      <article class="nucleus"><div><h3>Personagens que Marcaram as Escrituras</h3><p>Conheça os principais personagens bíblicos, suas histórias, relações e participação nos acontecimentos das Escrituras.</p><p class="availability">Exclusivo do Plano Completo.</p></div></article>
+      <article class="nucleus"><div><h3>Geografia das Escrituras</h3><p>Explore mapas que ajudam a contextualizar os territórios, lugares e deslocamentos presentes nas narrativas bíblicas.</p><p class="availability">Exclusivo do Plano Completo.</p></div></article>
+      </div>
     </div>
   </section>
   <section class="section wrap" aria-labelledby="bonus">
@@ -302,15 +282,6 @@
       <p class="preview-note" id="status-checkout">Prévia da página. Os checkouts dos planos ainda estão indisponíveis.</p>
     </div>
   </section>
-  <section class="section wrap" aria-labelledby="acesso">
-    <div class="section-heading"><h2 id="acesso">Seu material bíblico, onde você estiver.</h2></div>
-    <ol class="steps">
-      <li><h3>Escolha seu plano</h3><p>Selecione o Plano Essencial ou o Plano Completo e finalize sua compra.</p></li>
-      <li><h3>Receba seus materiais digitais</h3><p>Após a confirmação do pagamento, os arquivos correspondentes ao plano adquirido serão disponibilizados.</p></li>
-      <li><h3>Comece seus estudos</h3><p>Abra os PDFs pelo celular ou computador. Se preferir, imprima o material para acompanhar suas leituras bíblicas.</p></li>
-    </ol>
-    <p class="closing">Estude no seu ritmo, de acordo com sua rotina.</p>
-  </section>
   <section class="section band" aria-labelledby="faq">
     <div class="wrap faq">
       <h2 id="faq">Perguntas frequentes</h2>
@@ -319,6 +290,7 @@
         <details><summary>Preciso ter conhecimento avançado da Bíblia?</summary><p>Não. O material foi desenvolvido com uma linguagem acessível para quem deseja começar ou aprofundar seus estudos bíblicos.</p></details>
         <details><summary>O material serve para católicos e evangélicos?</summary><p>Sim. O conteúdo contempla os 66 livros compartilhados pelas duas tradições e inclui uma seção complementar sobre os livros deuterocanônicos e as passagens adicionais do cânone católico.</p></details>
         <details><summary>Qual é a diferença entre os planos?</summary><p>O Plano Essencial inclui o guia de 89 páginas, com os livros explicados, a linha do tempo e as conexões fundamentais.</p><p>O Plano Completo inclui o guia ampliado de 108 páginas, com personagens, conexões aprofundadas, geografia bíblica e três bônus complementares.</p></details>
+        <details><summary>Como recebo meu material?</summary><p>Após a confirmação do pagamento, os arquivos correspondentes ao plano adquirido serão disponibilizados. Você poderá abrir os PDFs pelo celular ou computador.</p></details>
         <details><summary>O material é físico ou digital?</summary><p>O Bíblia Conectada é um produto digital. Você receberá os arquivos em PDF, sem envio de material físico.</p></details>
         <details><summary>Posso imprimir o material?</summary><p>Sim. Você pode utilizar os PDFs pelo celular ou computador e imprimir o material para seus estudos pessoais.</p></details>
         <details><summary>Preciso pagar mensalidade?</summary><p>Não. O valor do plano escolhido é pago uma única vez.</p></details>
