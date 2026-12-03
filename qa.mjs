@@ -55,7 +55,9 @@ try {
     const essential = await page.locator('.essential').boundingBox();
     assert(width < 640 ? complete.y < essential.y : essential.x < complete.x);
     assert.equal(await page.locator('[data-checkout]:disabled').count(), 2);
-    const cta = page.getByRole('link', { name: /quero entender a bíblia/i });
+    assert.equal(await page.locator('[data-promo-end]').isVisible(), false);
+    assert.equal(await page.locator('.hero img').count(), 4);
+    const cta = page.locator('.hero').getByRole('link', { name: /quero garantir meu acesso/i });
     assert((await cta.boundingBox()).height >= 44);
     if ([390, 768, 1440].includes(width)) {
       await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
@@ -65,7 +67,11 @@ try {
       }
       await page.screenshot({ path: resolve(output, `pagina-${width}.png`), fullPage: true });
     }
-    const metrics = await page.evaluate(() => window.audit);
+    const metrics = await page.evaluate(() => ({
+      ...window.audit,
+      heroArt: Math.round(document.querySelector('.hero-atlas').getBoundingClientRect().width),
+      heroCTA: Math.round(document.querySelector('.hero .button').getBoundingClientRect().top),
+    }));
     await cta.click();
     assert.equal(new URL(page.url()).hash, '#planos');
     await page.locator('summary').first().focus();
@@ -83,6 +89,29 @@ try {
     report.push({ width, ...metrics, consoleErrors: 0 });
     await page.close();
   }
+  const campaignPage = await browser.newPage();
+  await campaignPage.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    assert.equal(url.origin, site);
+    const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    let body = await readFile(new URL(file, import.meta.url));
+    if (file === 'checkout-config.js') {
+      body = body.toString().replace("essencial: '', completo: ''",
+        "essencial: 'https://checkout.test/essencial?utm_source=original', completo: 'https://checkout.test/completo'");
+    }
+    if (file === 'page.js') {
+      body = body.toString().replace("launch: false, endsAt: ''",
+        "launch: true, endsAt: '2099-12-31T23:59:00-03:00'");
+    }
+    await route.fulfill({ body, contentType: types[extname(file)] });
+  });
+  await campaignPage.goto(site + '/?utm_source=campanha&utm_campaign=lancamento&email=omitido');
+  const essentialLink = campaignPage.getByRole('link', { name: 'QUERO O PLANO ESSENCIAL' });
+  const completeLink = campaignPage.getByRole('link', { name: 'QUERO GARANTIR O COMPLETO' });
+  assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
+  assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
+  assert.equal(await campaignPage.locator('[data-promo-end]').isVisible(), true);
+  await campaignPage.close();
   console.log(JSON.stringify(report, null, 2));
   await writeFile(resolve(output, 'resultado.json'), JSON.stringify(report, null, 2));
 } finally {

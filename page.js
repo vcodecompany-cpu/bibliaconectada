@@ -1,5 +1,30 @@
 'use strict';
 
+// Fill only after the launch condition and an ISO timestamp with time zone are approved.
+const promotion = Object.freeze({ launch: false, endsAt: '' });
+const promotionEnd = Date.parse(promotion.endsAt);
+if (promotion.launch && Number.isFinite(promotionEnd) && promotionEnd > Date.now()) {
+  const copy = document.querySelector('[data-promo-copy]');
+  const deadline = document.querySelector('[data-promo-end]');
+  const date = new Intl.DateTimeFormat('pt-BR', {
+    dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo',
+  }).format(promotionEnd);
+  copy.textContent = 'OFERTA ESPECIAL DE LANÇAMENTO · R$ 9,90';
+  deadline.dateTime = new Date(promotionEnd).toISOString();
+  deadline.textContent = 'Até ' + date + ' (horário de Brasília)';
+  deadline.hidden = false;
+  function checkDeadline() {
+    const remaining = promotionEnd - Date.now();
+    if (remaining > 0) {
+      window.setTimeout(checkDeadline, Math.min(remaining, 2147483647));
+      return;
+    }
+    copy.textContent = 'COMECE SEUS ESTUDOS POR APENAS R$ 9,90';
+    deadline.hidden = true;
+  }
+  checkDeadline();
+}
+
 const slides = document.querySelector('.slides');
 const pages = Array.from(slides.children);
 const controls = document.querySelector('.controls');

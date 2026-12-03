@@ -40,3 +40,5 @@ Os WebPs derivam dos renders do Product Studio V4. As composições são montada
 | `desafio` | Desafio do Conhecimento Bíblico, p. 1 |
 
 Consulte [o relatório de validação](RELATORIO-QA.md) para critérios, resultados e limites desta versão.
+
+A [auditoria MVT-002](AUDITORIA-MVT-002.md) documenta a revisão da V2, os novos WebPs do Hero e as capturas comparativas.
