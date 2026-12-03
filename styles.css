@@ -418,3 +418,38 @@ html { scroll-behavior: smooth; }
   .slide { flex-basis: calc((100% - var(--sample-gap)) / 2); }
   .demo-method ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+
+/* MVT-001 Hero final polish — approved scope */
+:root { --offer-height: 47px; }
+.hero {
+  --hero-gold: #e4bc72;
+  background: #12352b;
+  padding-bottom: calc(clamp(1rem, 2vw, 1.75rem) + 1.5rem);
+}
+.hero .button {
+  background: #e4bc72;
+  color: #102d25;
+  font-weight: 800;
+}
+.hero .button:hover { background: #edcb8d; }
+.hero .trust {
+  column-gap: 1rem;
+  row-gap: .5rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.hero .trust svg { width: 1.05rem; height: 1.05rem; }
+.offer-message {
+  min-height: var(--offer-height);
+  font-size: clamp(.875rem, 3.4vw, 1rem);
+}
+@media (min-width: 49rem) {
+  :root { --offer-height: 48px; }
+  .offer-message { font-size: 1.125rem; }
+  .hero-mockup {
+    width: 106%;
+    max-width: none;
+    transform: translateX(-3%);
+  }
+}
