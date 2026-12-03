@@ -1,22 +1,5 @@
 'use strict';
 
-const promotionStart = Date.parse('2026-12-03T00:00:00-03:00');
-const promotionEnd = Date.parse('2026-12-04T00:00:00-03:00');
-const offerCopy = document.querySelector('[data-promo-copy]');
-const regularCopy = offerCopy.textContent;
-
-function updateOfferCopy() {
-  const now = Date.now();
-  const active = now >= promotionStart && now < promotionEnd;
-  offerCopy.textContent = active
-    ? 'OFERTA ESPECIAL SOMENTE HOJE — A PARTIR DE R$ 9,90'
-    : regularCopy;
-  const nextChange = now < promotionStart ? promotionStart : promotionEnd;
-  if (now < nextChange) window.setTimeout(updateOfferCopy, Math.min(nextChange - now, 2147483647));
-}
-
-updateOfferCopy();
-
 const slides = document.querySelector('.slides');
 const pages = Array.from(slides.children);
 const controls = document.querySelector('.controls');

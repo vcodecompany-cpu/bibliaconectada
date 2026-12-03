@@ -114,11 +114,12 @@ try {
   const completeLink = campaignPage.getByRole('link', { name: 'QUERO GARANTIR O COMPLETO' });
   assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
   assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
-  assert.equal(await campaignPage.locator('[data-promo-copy]').textContent(), 'OFERTA ESPECIAL SOMENTE HOJE — A PARTIR DE R$ 9,90');
+  const banner = campaignPage.locator('.offer-message strong');
+  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE');
   await campaignPage.clock.fastForward(61_000);
-  assert.equal(await campaignPage.locator('[data-promo-copy]').textContent(), 'COMECE SEUS ESTUDOS POR APENAS R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE');
   await campaignPage.reload();
-  assert.equal(await campaignPage.locator('[data-promo-copy]').textContent(), 'COMECE SEUS ESTUDOS POR APENAS R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE');
   await campaignPage.close();
   console.log(JSON.stringify(report, null, 2));
   await writeFile(resolve(output, 'resultado.json'), JSON.stringify(report, null, 2));
