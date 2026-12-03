@@ -468,3 +468,90 @@ html { scroll-behavior: smooth; }
 }
 .faq-final-action .button { min-height: 3.25rem; }
 .faq-final-action .plan-note { margin-top: .55rem; color: var(--muted); }
+
+
+/* MVT-001 P3 — composições editoriais dos planos */
+.plans .plan-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(11.75rem, 25vw, 15rem);
+  min-height: 0;
+  margin-top: 1rem;
+  padding: .8rem;
+  overflow: hidden;
+  border-radius: .45rem;
+  border: 1px solid rgba(201, 173, 115, .22);
+  background: #eae1ce;
+}
+.plans .plan.complete .plan-art {
+  border-color: rgba(228, 188, 114, .35);
+  background: #12352b;
+}
+.plans .plan-art::before {
+  content: "";
+  position: absolute;
+  inset: 12% 16%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  filter: blur(35px);
+  pointer-events: none;
+}
+.plans .plan-art img.book,
+.plans .plan-art.stack img.book {
+  position: absolute;
+  inset: auto;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 720 / 1018;
+  object-fit: contain;
+  border-radius: .12rem .2rem .2rem .12rem;
+  box-shadow: 3px 9px 15px rgba(12, 26, 20, .21);
+  transform-origin: center bottom;
+}
+.plans .plan.essential .plan-art img:nth-child(1) {
+  width: 30%;
+  z-index: 1;
+  transform: translate(-58%, -7%) rotate(-10deg);
+}
+.plans .plan.essential .plan-art img:nth-child(2) {
+  width: 30%;
+  z-index: 2;
+  transform: translate(56%, -7%) rotate(10deg);
+}
+.plans .plan.essential .plan-art img:nth-child(3) {
+  width: 43%;
+  z-index: 3;
+  transform: translateY(8%) rotate(-1deg);
+  box-shadow: 4px 12px 22px rgba(12, 26, 20, .26);
+}
+.plans .plan.complete .plan-art img:nth-child(1) {
+  width: 26%;
+  z-index: 1;
+  transform: translate(-112%, -3%) rotate(-12deg);
+}
+.plans .plan.complete .plan-art img:nth-child(2) {
+  width: 26%;
+  z-index: 2;
+  transform: translate(-49%, -13%) rotate(-4deg);
+}
+.plans .plan.complete .plan-art img:nth-child(3) {
+  width: 26%;
+  z-index: 3;
+  transform: translate(106%, -4%) rotate(12deg);
+}
+.plans .plan.complete .plan-art img:nth-child(4) {
+  width: 40%;
+  z-index: 4;
+  transform: translate(10%, 9%) rotate(1deg);
+  box-shadow: 4px 12px 22px rgba(7, 15, 12, .32);
+}
+.plans .package-size { margin-top: .75rem; }
+@media (max-width: 39.99rem) {
+  .plans .plan-art { height: clamp(11.75rem, 48vw, 14.5rem); }
+}
