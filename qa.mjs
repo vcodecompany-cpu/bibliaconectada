@@ -79,8 +79,29 @@ try {
       heroArt: Math.round(document.querySelector('.hero-mockup').getBoundingClientRect().width),
       heroCTA: Math.round(document.querySelector('.hero .button').getBoundingClientRect().top),
     }));
+    const header = page.locator('.mast');
+    const initialHeader = await header.boundingBox();
+    assert.equal(await header.locator('a, button').count(), 0);
+    const scrollChecks = await page.evaluate(() => {
+      const banner = document.querySelector('.mast');
+      const end = document.documentElement.scrollHeight - innerHeight;
+      return [.25, .5, .75, 1, .75, .5, .25, 0].map(progress => {
+        window.scrollTo({ top: end * progress, behavior: 'instant' });
+        const bounds = banner.getBoundingClientRect();
+        return { top: bounds.top, height: bounds.height };
+      });
+    });
+    for (const bounds of scrollChecks) {
+      assert.equal(bounds.top, 0);
+      assert.equal(bounds.height, initialHeader.height);
+    }
     await cta.click();
     assert.equal(new URL(page.url()).hash, '#planos');
+    const plans = await page.locator('#planos').boundingBox();
+    assert(plans.y >= initialHeader.height, `Âncora sob a barra a ${width}px`);
+    if ([390, 768, 1440].includes(width)) {
+      await page.screenshot({ path: resolve(output, `barra-sticky-planos-${width}.png`) });
+    }
     await page.locator('summary').first().focus();
     await page.keyboard.press('Enter');
     assert(await page.locator('details').first().evaluate(node => node.open));
