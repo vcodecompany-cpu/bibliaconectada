@@ -1,35 +1,21 @@
 'use strict';
 
-// Fill only after the launch condition and an ISO timestamp with time zone are approved.
-const promotion = Object.freeze({ launch: false, endsAt: '' });
-const promotionEnd = Date.parse(promotion.endsAt);
-if (promotion.launch && Number.isFinite(promotionEnd) && promotionEnd > Date.now()) {
-  const copy = document.querySelector('[data-promo-copy]');
-  const deadline = document.querySelector('[data-promo-end]');
-  const date = new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo',
-  }).format(promotionEnd);
-  deadline.dateTime = new Date(promotionEnd).toISOString();
-  deadline.textContent = 'Até ' + date + ' (horário de Brasília)';
-  deadline.hidden = false;
-  const launchCopy = copy.textContent;
-  const dayInBrasilia = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' });
-  const finalDay = dayInBrasilia.format(promotionEnd);
-  function checkDeadline() {
-    const now = Date.now();
-    const remaining = promotionEnd - now;
-    if (remaining > 0) {
-      copy.textContent = dayInBrasilia.format(now) === finalDay
-        ? 'OFERTA VÁLIDA SOMENTE HOJE — A PARTIR DE R$ 9,90'
-        : launchCopy;
-      window.setTimeout(checkDeadline, Math.min(remaining, 60000));
-      return;
-    }
-    copy.textContent = 'COMECE SEUS ESTUDOS POR APENAS R$ 9,90';
-    deadline.hidden = true;
-  }
-  checkDeadline();
+const promotionStart = Date.parse('2026-12-03T00:00:00-03:00');
+const promotionEnd = Date.parse('2026-12-04T00:00:00-03:00');
+const offerCopy = document.querySelector('[data-promo-copy]');
+const regularCopy = offerCopy.textContent;
+
+function updateOfferCopy() {
+  const now = Date.now();
+  const active = now >= promotionStart && now < promotionEnd;
+  offerCopy.textContent = active
+    ? 'OFERTA ESPECIAL SOMENTE HOJE — A PARTIR DE R$ 9,90'
+    : regularCopy;
+  const nextChange = now < promotionStart ? promotionStart : promotionEnd;
+  if (now < nextChange) window.setTimeout(updateOfferCopy, Math.min(nextChange - now, 2147483647));
 }
+
+updateOfferCopy();
 
 const slides = document.querySelector('.slides');
 const pages = Array.from(slides.children);

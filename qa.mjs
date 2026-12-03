@@ -9,7 +9,7 @@ const { chromium } = createRequire(import.meta.url)(playwrightPath);
 const root = fileURLToPath(new URL('.', import.meta.url));
 const output = resolve(root, 'qa-local');
 const site = 'https://biblia-conectada.test';
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const sizes = [320, 360, 375, 390, 414, 430, 768, 1024, 1440, 1920];
 const browser = await chromium.launch({ executablePath, headless: true });
 await mkdir(output, { recursive: true });
@@ -55,14 +55,16 @@ try {
     const essential = await page.locator('.essential').boundingBox();
     assert(width < 640 ? complete.y < essential.y : essential.x < complete.x);
     assert.equal(await page.locator('[data-checkout]:disabled').count(), 2);
-    assert.equal(await page.locator('[data-promo-end]').isVisible(), false);
     assert.equal(await page.locator('.hero img').count(), 1);
     const cta = page.locator('.hero').getByRole('link', { name: /quero garantir meu acesso/i });
     assert((await cta.boundingBox()).height >= 52);
     const hero = await page.locator('.hero-mockup').boundingBox();
     const idea = await page.locator('.hero .idea').boundingBox();
     if (width < 784) assert(hero.y + hero.height <= idea.y);
-    await page.locator('.hero-mockup').evaluate(image => image.decode());
+    assert.deepEqual(await page.locator('.hero-mockup').evaluate(async (image) => {
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    }), [1536, 1024]);
     await page.screenshot({ path: resolve(output, `refino-hero-${width}.png`) });
     if ([390, 768, 1440].includes(width)) {
       await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
@@ -104,22 +106,19 @@ try {
       body = body.toString().replace("essencial: '', completo: ''",
         "essencial: 'https://checkout.test/essencial?utm_source=original', completo: 'https://checkout.test/completo'");
     }
-    if (file === 'page.js') {
-      body = body.toString().replace("launch: false, endsAt: ''",
-        "launch: true, endsAt: '2099-12-31T23:59:00-03:00'");
-    }
     await route.fulfill({ body, contentType: types[extname(file)] });
   });
+  await campaignPage.clock.install({ time: new Date('2026-12-03T23:59:00-03:00') });
   await campaignPage.goto(site + '/?utm_source=campanha&utm_campaign=lancamento&email=omitido');
   const essentialLink = campaignPage.getByRole('link', { name: 'QUERO O PLANO ESSENCIAL' });
   const completeLink = campaignPage.getByRole('link', { name: 'QUERO GARANTIR O COMPLETO' });
   assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
   assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
-  assert.equal(await campaignPage.locator('[data-promo-end]').isVisible(), true);
-  assert.match(await campaignPage.locator('[data-promo-copy]').textContent(), /OFERTA ESPECIAL DE LANÇAMENTO/);
-  await campaignPage.clock.setFixedTime(new Date('2099-12-31T12:00:00-03:00'));
+  assert.equal(await campaignPage.locator('[data-promo-copy]').textContent(), 'OFERTA ESPECIAL SOMENTE HOJE — A PARTIR DE R$ 9,90');
+  await campaignPage.clock.fastForward(61_000);
+  assert.equal(await campaignPage.locator('[data-promo-copy]').textContent(), 'COMECE SEUS ESTUDOS POR APENAS R$ 9,90');
   await campaignPage.reload();
-  assert.match(await campaignPage.locator('[data-promo-copy]').textContent(), /OFERTA VÁLIDA SOMENTE HOJE/);
+  assert.equal(await campaignPage.locator('[data-promo-copy]').textContent(), 'COMECE SEUS ESTUDOS POR APENAS R$ 9,90');
   await campaignPage.close();
   console.log(JSON.stringify(report, null, 2));
   await writeFile(resolve(output, 'resultado.json'), JSON.stringify(report, null, 2));

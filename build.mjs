@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const output = resolve(root, 'qa-local', 'site');
 const files = ['index.html', 'styles.css', 'page.js', 'checkout-config.js', 'favicon.svg'];
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
-const images = new Set(Array.from(html.matchAll(/assets\/[a-z0-9-]+\.webp/g), match => match[0]));
+const images = new Set(Array.from(html.matchAll(/assets\/[a-z0-9-]+\.(?:webp|png)/g), match => match[0]));
 for (const image of images) {
   if (!(await stat(resolve(root, image))).isFile()) throw new Error(`Imagem ausente: ${image}`);
 }
