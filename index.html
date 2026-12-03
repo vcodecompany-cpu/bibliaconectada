@@ -50,12 +50,16 @@
   </section>
   <section class="section wrap demonstration" aria-labelledby="demonstracao">
     <div class="demo-lead">
-      <div class="section-heading"><p class="eyebrow">Páginas reais do guia</p><h2 id="demonstracao">Veja como é simples estudar a Bíblia de forma visual.</h2>
-        <p>Explore algumas das páginas que vão ajudar você a compreender as Escrituras de maneira mais organizada.</p>
-        <a class="text-link" href="#planos">Ver os dois planos <span aria-hidden="true">↘</span></a>
+      <div class="section-heading"><p class="eyebrow">Conheça o material por dentro</p><h2 id="demonstracao">Veja como a Bíblia se torna mais fácil de compreender.</h2>
+        <p>Mapas, ilustrações, linhas do tempo e conexões que ajudam você a entender as Escrituras de forma simples, visual e organizada.</p>
       </div>
       <div class="gallery" role="region" aria-label="Amostras da Bíblia Conectada">
-        <div class="gallery-top"><span>Amostras do guia</span><span id="gallery-count" aria-live="polite" aria-atomic="true"></span></div>
+        <div class="controls" hidden>
+          <button type="button" data-step="-1" aria-controls="amostras" aria-label="Página anterior">←</button>
+          <span id="gallery-count" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" data-step="1" aria-controls="amostras" aria-label="Próxima página">→</button>
+        </div>
+        <p class="sample-hint">Selecione uma página para ampliar.</p>
         <div class="slides" id="amostras" tabindex="0" aria-label="Páginas demonstrativas">
           <figure class="slide">
             <a href="assets/cronologia.webp" aria-label="Abrir imagem ampliada: Linha do tempo — Origens e famílias"><img src="assets/cronologia.webp" width="720" height="1018" alt="Linha do tempo — Origens e famílias" loading="lazy" decoding="async"></a>
@@ -70,7 +74,7 @@
             <figcaption>Mapas de conexões — Da família ao povo</figcaption>
           </figure>
           <figure class="slide">
-            <a href="assets/metodo.webp" aria-label="Abrir imagem ampliada: Método das 3 Conexões Bíblicas"><img src="assets/metodo.webp" width="720" height="1018" alt="Método das 3 Conexões Bíblicas" loading="lazy" decoding="async"></a>
+            <a href="assets/metodo.webp" aria-label="Abrir imagem ampliada: Método das 3 Conexões Bíblicas"><img src="assets/metodo.webp" srcset="assets/metodo-480.webp 480w, assets/metodo.webp 720w" sizes="(min-width: 768px) 480px, calc(100vw - 40px)" width="720" height="1018" alt="Método das 3 Conexões Bíblicas" loading="lazy" decoding="async"></a>
             <figcaption>Método das 3 Conexões Bíblicas</figcaption>
           </figure>
           <figure class="slide">
@@ -82,26 +86,36 @@
             <figcaption>Geografia — Canaã e o Egito <small>Exclusivo do Plano Completo</small></figcaption>
           </figure>
         </div>
-        <div class="controls" hidden>
-          <button type="button" data-step="-1" aria-controls="amostras" aria-label="Página anterior">←</button>
-          <button type="button" data-step="1" aria-controls="amostras" aria-label="Próxima página">→</button>
-        </div>
       </div>
     </div>
-    <div class="method">
-      <div class="section-heading"><p class="eyebrow">Método das 3 Conexões Bíblicas</p><h2>A Bíblia faz muito mais sentido quando você consegue conectar todas as peças.</h2></div>
-      <div class="method-grid">
-        <div>
-          <p class="example-question">Por que a família de Jacó foi para o Egito? Como essa história se conecta ao início de Êxodo?</p>
-          <ol class="connection-path">
-            <li><h3>Cronologia</h3><p><strong>Quando os acontecimentos ocorreram?</strong> A família de Jacó chega ao Egito após o reencontro de José com os irmãos.</p></li>
-            <li><h3>Contexto</h3><p><strong>Qual é a mensagem e o contexto de cada história?</strong> A fome e o convite de José ajudam a entender a mudança da família.</p></li>
-            <li><h3>Conexões entre as Escrituras</h3><p><strong>Como os acontecimentos e passagens se relacionam?</strong> Êxodo retoma os nomes da família e apresenta uma nova situação para seus descendentes.</p></li>
-          </ol>
-        </div>
-        <figure class="method-page"><img src="assets/metodo.webp" srcset="assets/metodo-480.webp 480w, assets/metodo.webp 720w" sizes="(min-width: 784px) 368px, 85vw" width="720" height="1018" alt="Página oficial do método com as três conexões da chegada ao Egito" loading="lazy"><figcaption>Página oficial do método · Gênesis 46 e Êxodo 1</figcaption></figure>
-      </div>
+    <div class="demo-method" aria-labelledby="demo-method-title">
+      <h3 id="demo-method-title">Método das 3 Conexões Bíblicas</h3>
+      <ul>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h4>Cronologia</h4><p>Entenda quando os acontecimentos ocorreram.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"/></svg>
+          <div><h4>Contexto</h4><p>Compreenda o significado e o contexto das histórias.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/></svg>
+          <div><h4>Conexões</h4><p>Descubra como diferentes passagens das Escrituras se relacionam.</p></div>
+        </li>
+      </ul>
     </div>
+    <a class="text-link" href="#planos">Ver os dois planos <span aria-hidden="true">↘</span></a>
+    <dialog class="sample-dialog" aria-labelledby="sample-title">
+      <div class="sample-toolbar">
+        <h3 id="sample-title">Página demonstrativa</h3>
+        <div class="sample-actions">
+          <button type="button" aria-pressed="false" data-sample-zoom>Ampliar</button>
+          <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+        </div>
+      </div>
+      <div class="sample-scroll" tabindex="0" role="region" aria-label="Imagem demonstrativa ampliável"><img width="720" height="1018" alt=""></div>
+    </dialog>
   </section>
   <section class="band section" aria-labelledby="beneficios">
     <div class="wrap">

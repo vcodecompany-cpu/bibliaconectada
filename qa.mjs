@@ -68,7 +68,7 @@ try {
     await page.screenshot({ path: resolve(output, `refino-hero-${width}.png`) });
     if ([390, 768, 1440].includes(width)) {
       await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
-      for (const image of await page.locator('img').all()) {
+      for (const image of await page.locator('img[src]').all()) {
         await image.evaluate(node => { node.loading = 'eager'; });
         await image.evaluate(node => node.decode());
       }
@@ -106,13 +106,41 @@ try {
     await page.keyboard.press('Enter');
     assert(await page.locator('details').first().evaluate(node => node.open));
     const next = page.getByRole('button', { name: 'Próxima página' });
+    const paired = width >= 768;
+    assert.equal(await page.locator('#gallery-count').textContent(), paired ? '1–2 de 6' : '1 de 6');
+    if ([390, 768, 1440].includes(width)) {
+      await page.locator('#demonstracao').evaluate(node => node.scrollIntoView({ block: 'center' }));
+      await page.screenshot({ path: resolve(output, `demonstrativo-${width}.png`) });
+    }
+    if (width === 390) {
+      await page.locator('.slides').evaluate(node => window.scrollBy(0, node.getBoundingClientRect().top - 120));
+      const session = await page.context().newCDPSession(page);
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 335, y: 240 }] });
+      for (let x = 307; x >= 55; x -= 28) {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: 240 }] });
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForFunction(() => document.querySelector('#gallery-count').textContent === '2 de 6');
+      await session.detach();
+      await page.locator('.slides').press('Home');
+      await page.waitForFunction(() => document.querySelector('#gallery-count').textContent === '1 de 6');
+    }
     await next.click();
-    await page.waitForFunction(() => document.querySelector('#gallery-count').textContent === '2 de 6');
+    await page.waitForFunction(label => document.querySelector('#gallery-count').textContent === label, paired ? '2–3 de 6' : '2 de 6');
     await page.locator('.slides').focus();
     await page.keyboard.press('End');
-    await page.waitForFunction(() => document.querySelector('#gallery-count').textContent === '6 de 6');
-    await page.getByRole('link', { name: /Abrir imagem ampliada: Geografia/ }).click();
-    assert.equal(new URL(page.url()).pathname, '/assets/geografia.webp');
+    await page.waitForFunction(label => document.querySelector('#gallery-count').textContent === label, paired ? '5–6 de 6' : '6 de 6');
+    assert.equal(await next.getAttribute('aria-disabled'), 'true');
+    const sampleLink = page.getByRole('link', { name: /Abrir imagem ampliada: Geografia/ });
+    await sampleLink.click();
+    const preview = page.getByRole('dialog');
+    assert(await preview.isVisible());
+    assert.match(await preview.locator('img').getAttribute('src'), /\/assets\/geografia\.webp$/);
+    await preview.getByRole('button', { name: 'Ampliar' }).click();
+    assert.equal(await preview.getByRole('button', { name: 'Ajustar à tela' }).getAttribute('aria-pressed'), 'true');
+    await page.keyboard.press('Escape');
+    assert.equal(await preview.isVisible(), false);
+    assert(await sampleLink.evaluate(link => document.activeElement === link));
     assert.deepEqual(faults, [], `Erros a ${width}px`);
     report.push({ width, ...metrics, consoleErrors: 0 });
     await page.close();
