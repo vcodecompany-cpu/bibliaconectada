@@ -135,7 +135,11 @@ try {
     await sampleLink.click();
     const preview = page.getByRole('dialog');
     assert(await preview.isVisible());
-    assert.match(await preview.locator('img').getAttribute('src'), /\/assets\/geografia\.webp$/);
+    assert.match(await preview.locator('img').getAttribute('src'), /\/assets\/demo-geografia\.webp$/);
+    assert.equal(await preview.locator('img').evaluate(async image => {
+      await image.decode();
+      return image.naturalWidth;
+    }), 1440);
     await preview.getByRole('button', { name: 'Ampliar' }).click();
     assert.equal(await preview.getByRole('button', { name: 'Ajustar à tela' }).getAttribute('aria-pressed'), 'true');
     await page.keyboard.press('Escape');
