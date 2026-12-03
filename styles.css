@@ -204,18 +204,21 @@ html { scroll-behavior: smooth; }
 .offer-message { display: flex; align-items: center; gap: .45rem; }
 .offer-message svg { color: var(--gold); flex-shrink: 0; }
 .offer-message time:not([hidden]) { display: block; }
-.hero { color: var(--forest); background: var(--paper); padding-block: clamp(1.25rem, 3.6vw, 3.3rem); }
+.hero { color: var(--forest); background: var(--paper); padding: clamp(1.25rem, 3.6vw, 3.3rem) 0 clamp(1rem, 2vw, 1.75rem); }
 .hero h1 { font-size: clamp(1.75rem, 6.45vw, 2.25rem); }
 .hero h1 em { color: #6c4e21; }
 .hero .eyebrow { color: #725426; }
 .hero .idea, .hero .price-note, .hero-art figcaption, .hero .trust { color: #514b3e; }
 .hero .idea { margin: 0 0 .65rem; }
-.hero .button { background: var(--forest); color: #fff7e5; min-height: 52px; }
+.hero .button { background: var(--forest); color: #fff7e5; width: 100%; min-height: 56px; }
 .hero .button:hover { background: #255348; }
-.hero .starting strong { color: var(--forest); }
-.hero .trust { margin-top: .7rem; column-gap: .8rem; }
-.hero-art { width: min(100%, 37rem); }
-.hero-mockup { width: 100%; height: auto; }
+.hero .starting strong { color: var(--forest); font-size: clamp(2rem, 3vw, 2.65rem); }
+.hero .trust { margin-top: .7rem; column-gap: .8rem; font-size: .82rem; }
+.hero .trust li { display: inline-flex; align-items: center; gap: .25rem; }
+.hero .trust li::before { content: none; }
+.hero .trust svg { width: 1.08rem; height: 1.08rem; flex: none; fill: none; stroke: var(--forest); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hero-art { width: 100%; }
+.hero-mockup { width: 100%; height: auto; object-fit: contain; }
 .demo-lead, .method-grid { display: grid; align-items: center; gap: clamp(1rem, 3vw, 3rem); }
 .demo-lead > *, .method-grid > * { min-width: 0; }
 .demo-lead .section-heading { margin-bottom: 0; }
@@ -275,9 +278,8 @@ html { scroll-behavior: smooth; }
 }
 @media (min-width: 49rem) {
   .demo-lead, .method-grid { grid-template-columns: 1fr 1.14fr; }
-  .hero-grid { grid-template-columns: 48fr 52fr; }
+  .hero-grid { width: min(100% - 2.5rem, 79rem); grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); column-gap: clamp(2rem, 3vw, 3rem); }
   .hero h1 { font-size: clamp(2.5rem, 3.75vw, 3.375rem); }
-  .hero .button { min-width: min(100%, 21rem); }
 }
 @media (max-width: 48.99rem) {
   .hero-grid { text-align: center; gap: .65rem; }
