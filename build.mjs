@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, readFile, stat } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,8 +10,9 @@ const images = new Set(Array.from(html.matchAll(/assets\/[a-z0-9-]+\.(?:webp|png
 for (const image of images) {
   if (!(await stat(resolve(root, image))).isFile()) throw new Error(`Imagem ausente: ${image}`);
 }
-const assets = await readdir(resolve(root, 'assets'));
-if (assets.length !== images.size) throw new Error('Há imagens sem referência no HTML.');
+// Imagens não utilizadas continuam no repositório, mas não entram no build.
+// Limpa somente a saída local para evitar publicar assets de builds anteriores.
+await rm(output, { recursive: true, force: true });
 await mkdir(resolve(output, 'assets'), { recursive: true });
 let bytes = 0;
 for (const file of [...files, ...images]) {
