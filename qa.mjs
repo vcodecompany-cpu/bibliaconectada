@@ -56,9 +56,14 @@ try {
     assert(width < 640 ? complete.y < essential.y : essential.x < complete.x);
     assert.equal(await page.locator('[data-checkout]:disabled').count(), 2);
     assert.equal(await page.locator('[data-promo-end]').isVisible(), false);
-    assert.equal(await page.locator('.hero img').count(), 4);
+    assert.equal(await page.locator('.hero img').count(), 1);
     const cta = page.locator('.hero').getByRole('link', { name: /quero garantir meu acesso/i });
-    assert((await cta.boundingBox()).height >= 44);
+    assert((await cta.boundingBox()).height >= 52);
+    const hero = await page.locator('.hero-mockup').boundingBox();
+    const idea = await page.locator('.hero .idea').boundingBox();
+    if (width < 784) assert(hero.y + hero.height <= idea.y);
+    await page.locator('.hero-mockup').evaluate(image => image.decode());
+    await page.screenshot({ path: resolve(output, `refino-hero-${width}.png`) });
     if ([390, 768, 1440].includes(width)) {
       await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
       for (const image of await page.locator('img').all()) {
@@ -69,7 +74,7 @@ try {
     }
     const metrics = await page.evaluate(() => ({
       ...window.audit,
-      heroArt: Math.round(document.querySelector('.hero-atlas').getBoundingClientRect().width),
+      heroArt: Math.round(document.querySelector('.hero-mockup').getBoundingClientRect().width),
       heroCTA: Math.round(document.querySelector('.hero .button').getBoundingClientRect().top),
     }));
     await cta.click();
@@ -111,6 +116,10 @@ try {
   assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
   assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
   assert.equal(await campaignPage.locator('[data-promo-end]').isVisible(), true);
+  assert.match(await campaignPage.locator('[data-promo-copy]').textContent(), /OFERTA ESPECIAL DE LANÇAMENTO/);
+  await campaignPage.clock.setFixedTime(new Date('2099-12-31T12:00:00-03:00'));
+  await campaignPage.reload();
+  assert.match(await campaignPage.locator('[data-promo-copy]').textContent(), /OFERTA VÁLIDA SOMENTE HOJE/);
   await campaignPage.close();
   console.log(JSON.stringify(report, null, 2));
   await writeFile(resolve(output, 'resultado.json'), JSON.stringify(report, null, 2));

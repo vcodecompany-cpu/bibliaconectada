@@ -9,14 +9,20 @@ if (promotion.launch && Number.isFinite(promotionEnd) && promotionEnd > Date.now
   const date = new Intl.DateTimeFormat('pt-BR', {
     dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo',
   }).format(promotionEnd);
-  copy.textContent = 'OFERTA ESPECIAL DE LANÇAMENTO · R$ 9,90';
   deadline.dateTime = new Date(promotionEnd).toISOString();
   deadline.textContent = 'Até ' + date + ' (horário de Brasília)';
   deadline.hidden = false;
+  const launchCopy = copy.textContent;
+  const dayInBrasilia = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const finalDay = dayInBrasilia.format(promotionEnd);
   function checkDeadline() {
-    const remaining = promotionEnd - Date.now();
+    const now = Date.now();
+    const remaining = promotionEnd - now;
     if (remaining > 0) {
-      window.setTimeout(checkDeadline, Math.min(remaining, 2147483647));
+      copy.textContent = dayInBrasilia.format(now) === finalDay
+        ? 'OFERTA VÁLIDA SOMENTE HOJE — A PARTIR DE R$ 9,90'
+        : launchCopy;
+      window.setTimeout(checkDeadline, Math.min(remaining, 60000));
       return;
     }
     copy.textContent = 'COMECE SEUS ESTUDOS POR APENAS R$ 9,90';

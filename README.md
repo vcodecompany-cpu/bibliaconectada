@@ -27,7 +27,8 @@ Os WebPs derivam dos renders do Product Studio V4. As composições são montada
 
 | Arquivo WebP | Origem |
 | --- | --- |
-| `essencial`, `essencial-480` | Essencial, p. 1 |
+| `essencial` | Essencial, p. 1 |
+| `mockup-essencial-540`, `mockup-essencial-900`, `mockup-essencial-1200` | Composição transparente com capa e páginas 5 e 13 do Essencial |
 | `completo` | Completo, p. 1 |
 | `metodo`, `metodo-480` | Completo, p. 3, comum aos dois planos |
 | `cronologia` | Completo, p. 5, comum aos dois planos |
@@ -41,4 +42,4 @@ Os WebPs derivam dos renders do Product Studio V4. As composições são montada
 
 Consulte [o relatório de validação](RELATORIO-QA.md) para critérios, resultados e limites desta versão.
 
-A [auditoria MVT-002](AUDITORIA-MVT-002.md) documenta a revisão da V2, os novos WebPs do Hero e as capturas comparativas.
+A [auditoria MVT-002](AUDITORIA-MVT-002.md) documenta a revisão anterior e suas capturas comparativas. Na revisão pontual da primeira dobra, o mockup recebido orientou a composição e foi reconstruído com os renders oficiais para preservar as páginas sem aplicar o fundo e os efeitos da referência. O código em `page.js` aceita uma data de término com horário. A frase “oferta válida somente hoje” aparece exclusivamente no dia configurado, no horário de Brasília.
