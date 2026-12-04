@@ -186,11 +186,11 @@ try {
   assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
   assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
   const banner = campaignPage.locator('.offer-message strong');
-  assert.equal(await banner.textContent(), 'BÍBLIA CONECTADA • GUIA DIGITAL A PARTIR DE R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE! • A PARTIR DE R$ 9,90');
   await campaignPage.clock.fastForward(61_000);
-  assert.equal(await banner.textContent(), 'BÍBLIA CONECTADA • GUIA DIGITAL A PARTIR DE R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE! • A PARTIR DE R$ 9,90');
   await campaignPage.reload();
-  assert.equal(await banner.textContent(), 'BÍBLIA CONECTADA • GUIA DIGITAL A PARTIR DE R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE! • A PARTIR DE R$ 9,90');
   await campaignPage.close();
   console.log(JSON.stringify(report, null, 2));
   await writeFile(resolve(output, 'resultado.json'), JSON.stringify(report, null, 2));

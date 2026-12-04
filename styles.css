@@ -1679,3 +1679,78 @@ section[aria-labelledby="bonus"] .bonus:nth-child(3) .bonus-art img.bonus-mockup
     aspect-ratio: 1.35 / 1;
   }
 }
+
+/* MVT-001 • refinamento pontual: faixa de oferta e bônus premium. */
+.mast .offer-message {
+  gap: .45rem;
+  min-height: var(--offer-height);
+  padding: .45rem 1rem;
+  background: #0a261d;
+  color: #f3cf84;
+  font-size: clamp(.76rem, 2.7vw, 1rem);
+  line-height: 1.3;
+  letter-spacing: .025em;
+  text-wrap: balance;
+}
+.mast .offer-message strong { font-weight: 850; }
+.mast .offer-message svg { color: #e2b85b; }
+section[aria-labelledby="bonus"] .bonus-heading {
+  max-width: 49rem;
+  margin-bottom: clamp(1.15rem, 2.5vw, 1.65rem);
+}
+section[aria-labelledby="bonus"] .bonus-heading h2 {
+  max-width: 24ch;
+  margin-inline: auto;
+  font-size: clamp(2rem, 3.65vw, 3rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+section[aria-labelledby="bonus"] .bonus-heading > p:last-child {
+  max-width: 38rem;
+  line-height: 1.55;
+}
+section[aria-labelledby="bonus"] .bonus-grid {
+  gap: clamp(.85rem, 1.6vw, 1.15rem);
+  align-items: stretch;
+}
+section[aria-labelledby="bonus"] .bonus-grid .bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: clamp(.65rem, 1.4vw, .95rem);
+  background: #fffcf6;
+  border-color: #dccbb0;
+  border-radius: .75rem;
+  box-shadow: 0 7px 20px rgba(16, 43, 36, .065);
+}
+section[aria-labelledby="bonus"] .bonus-grid .bonus-art {
+  width: 100%;
+  margin: 0 0 .75rem;
+  aspect-ratio: 1.4 / 1;
+  padding: .1rem;
+  border-radius: .5rem;
+}
+section[aria-labelledby="bonus"] .bonus-grid .bonus .eyebrow {
+  margin: 0 0 .3rem;
+  font-size: .72rem;
+}
+section[aria-labelledby="bonus"] .bonus-grid .bonus h3 {
+  margin: 0;
+  min-height: 2.35em;
+  color: #14382e;
+  font-size: clamp(1.16rem, 1.8vw, 1.5rem);
+  line-height: 1.18;
+}
+section[aria-labelledby="bonus"] .bonus-grid .bonus p:not(.eyebrow) {
+  margin: .52rem 0 0;
+  font-size: .89rem;
+  line-height: 1.55;
+}
+section[aria-labelledby="bonus"] .bonus-closing {
+  margin-top: 1rem;
+  padding: .55rem .8rem;
+  font-size: .86rem;
+}
+@media (max-width: 48rem) {
+  section[aria-labelledby="bonus"] .bonus-grid .bonus h3 { min-height: 0; }
+}
