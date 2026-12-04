@@ -1,7 +1,7 @@
 'use strict';
 
 // Populate only with the two approved HTTPS destinations.
-const checkoutConfig = Object.freeze({ essencial: '', completo: 'https://pay.cakto.com.br/p2ng8uw_1411594' });
+const checkoutConfig = Object.freeze({ essencial: 'https://pay.cakto.com.br/5i7ryu2_1411582', completo: 'https://pay.cakto.com.br/p2ng8uw_1411594' });
 const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'];
 
 function checkoutUrl(raw) {
