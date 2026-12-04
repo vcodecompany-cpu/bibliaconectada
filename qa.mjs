@@ -49,14 +49,14 @@ try {
     });
     await page.goto(site, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').count(), 1);
-    assert.equal(await page.locator('main > section').count(), 8);
+    assert.equal(await page.locator('main > section').count(), 7);
     assert.equal(await page.locator('footer').count(), 1);
     assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), `Overflow a ${width}px`);
     const complete = await page.locator('.complete').boundingBox();
     const essential = await page.locator('.essential').boundingBox();
     assert(width < 640 ? complete.y < essential.y : complete.x < essential.x, `Complete must appear first at ${width}px`);
     assert.equal(await page.locator('[data-checkout]:disabled').count(), 2);
-    assert.equal(await page.locator('main > section').count(), 8);
+    assert.equal(await page.locator('main > section').count(), 7);
     assert.equal(await page.locator('.plan.complete').count(), 1);
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.bonus-grid .bonus').count(), 3);
