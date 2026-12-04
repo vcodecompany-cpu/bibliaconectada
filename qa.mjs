@@ -59,9 +59,9 @@ try {
     assert.equal(await page.locator('main > section').count(), 9);
     assert.equal(await page.locator('.plan.complete').count(), 1);
     assert.equal(await page.locator('.product-list li').count(), 5);
-    assert.equal(await page.locator('.faq-questions details').count(), 10);
+    assert.equal(await page.locator('.faq-questions details').count(), 9);
     assert.equal(await page.locator('.audience-fit-list li').count(), 5);
-    assert.match(await page.locator('.faq-questions').innerText(), /Como recebo o acesso ao material/);
+    assert.match(await page.locator('.faq-questions').innerText(), /Quando recebo o acesso/);
     assert.equal(await page.locator('.refund-guarantee').count(), 1);
     assert.equal(await page.locator('.testimonials-grid .testimonial').count(), 6);
     assert.equal(await page.locator('.testimonials-grid .testimonial figcaption').count(), 6);
