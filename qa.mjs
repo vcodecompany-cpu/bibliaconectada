@@ -61,7 +61,7 @@ try {
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.bonus-grid .bonus').count(), 3);
     assert.equal(await page.locator('.slides .slide').count(), 6);
-    assert(!/\\b(?:89|108|132)\\s+páginas\\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
+    assert(!/\b(?:89|108|132)\s+páginas\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
     assert.equal(await page.locator('.hero img').count(), 1);
     const cta = page.locator('.hero').getByRole('link', { name: /quero garantir meu acesso/i });
     assert((await cta.boundingBox()).height >= 52);
