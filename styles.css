@@ -733,3 +733,97 @@ html { scroll-behavior: smooth; }
 @media (max-width: 39.99rem) {
   .plan.complete { box-shadow: 0 6px 18px rgba(15, 39, 31, .12); }
 }
+
+/* MVT-001 — clean offer and non-repeating product presentation */
+.compact-product .compact-nuclei {
+  display: grid;
+  gap: .75rem;
+  align-items: stretch;
+}
+.compact-product .nucleus {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: .3rem;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid #d6c9b2;
+  background: #fbf7ed;
+  box-shadow: none;
+}
+.compact-product .nucleus > .nucleus-copy {
+  display: block;
+  grid-column: auto;
+  grid-row: auto;
+  width: 100%;
+}
+.compact-product .nucleus h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
+.compact-product .nucleus p { margin-top: .5rem; font-size: .89rem; line-height: 1.5; }
+.compact-product .nucleus .availability {
+  display: inline-block;
+  width: fit-content;
+  margin-top: .7rem;
+  padding: .18rem .55rem;
+  background: #ebe2ce;
+  border-radius: 2px;
+  color: #655332;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.bonus-grid {
+  gap: clamp(.8rem, 2vw, 1.4rem);
+  align-items: stretch;
+}
+.bonus-grid .bonus {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(.85rem, 2vw, 1.15rem);
+  border: 1px solid #d9cbb3;
+  border-radius: .45rem;
+  background: #fcf8ef;
+  box-shadow: none;
+}
+.bonus-grid .bonus-art {
+  min-height: 11.5rem;
+  margin: 0 0 .3rem;
+  padding: .85rem;
+  overflow: hidden;
+  border: none;
+  border-radius: .35rem;
+  background: #173a30;
+}
+.bonus-grid .bonus-art img {
+  width: clamp(6.1rem, 43%, 8rem);
+  max-width: 8rem;
+  filter: none;
+  box-shadow: 3px 9px 16px rgba(0,0,0,.22);
+}
+.bonus-grid .bonus .eyebrow {
+  margin: .75rem 0 .25rem;
+  color: #8a6a36;
+  font-size: .71rem;
+  letter-spacing: .08em;
+}
+.bonus-grid .bonus h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.52rem); }
+.bonus-grid .bonus p:not(.eyebrow) { margin-top: .7rem; font-size: .91rem; line-height: 1.52; }
+.bonus-grid .bonus p strong { color: #173a30; font-weight: 750; }
+.bonus-closing {
+  max-width: 43rem;
+  margin: 1rem auto 0;
+  padding: .7rem 1rem;
+  border: 0;
+  background: transparent;
+  color: #173a30;
+  text-align: center;
+  font-size: .9rem;
+}
+#planos .section-heading {
+  max-width: 43rem;
+  margin-inline: auto;
+  text-align: center;
+}
+#planos .section-heading p { margin-inline: auto; }
+.plan.complete .plan-action { gap: 0; }
+.plan .plan-action .button { margin-top: .4rem; }
+.plan .single-payment { margin-bottom: .25rem; }
+.plan .plan-note { color: inherit; opacity: .8; font-size: .78rem; }
