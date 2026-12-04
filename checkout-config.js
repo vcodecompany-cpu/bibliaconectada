@@ -34,5 +34,4 @@ if (checkoutDestinations.essencial && checkoutDestinations.completo &&
     link.textContent = button.textContent;
     button.replaceWith(link);
   }
-  document.querySelector('#status-checkout').hidden = true;
 }
