@@ -65,8 +65,8 @@ try {
     assert.equal(await page.locator('.refund-guarantee').count(), 1);
     assert.equal(await page.locator('.testimonials-grid .testimonial').count(), 6);
     assert.equal(await page.locator('.testimonials-grid .testimonial figcaption').count(), 6);
-    assert.equal(await page.locator('.testimonial-rating[aria-label="5 de 5 estrelas"]').count(), 5);
-    assert.equal(await page.locator('.testimonial-rating[aria-label="4 de 5 estrelas"]').count(), 1);
+    assert.equal(await page.locator('.testimonial-rating[aria-label="5 de 5 estrelas"]').count(), 6);
+    assert.equal(await page.locator('.testimonial-rating[aria-label="4 de 5 estrelas"]').count(), 0);
     assert.equal(await page.locator('.testimonial-rating[aria-label="3 de 5 estrelas"]').count(), 0);
     assert.match(await page.locator('.refund-guarantee').innerText(), /Garantia de 30 dias/);
     assert.equal(await page.locator('.plan.complete h3').innerText(), 'Guia Completo');
@@ -103,10 +103,16 @@ try {
     const hero = await page.locator('.hero-product-image').boundingBox();
     const headline = await page.locator('.hero h1').boundingBox();
     assert(headline.y + headline.height <= hero.y, `Headline must precede visual at ${width}px`);
-    assert.deepEqual(await page.locator('.hero-product-image').evaluate(async image => {
+    assert(await page.locator('.hero-product-image').evaluate(async image => {
       await image.decode();
-      return [image.naturalWidth, image.naturalHeight];
-    }), [1536, 1024]);
+      return image.naturalWidth > 0 && Math.abs(image.naturalWidth / image.naturalHeight - 1.5) < 0.01
+        && image.currentSrc.endsWith('/mockup-hero-biblia-conectada-768.webp')
+        && image.fetchPriority === 'high' && image.loading !== 'lazy';
+    }));
+    for (const bonus of await page.locator('.bonus-mockup').all()) {
+      assert.match(await bonus.getAttribute('srcset'), /-768\.webp 768w, .*?-1536\.webp 1536w$/);
+      assert.equal(await bonus.getAttribute('loading'), 'lazy');
+    }
     await page.screenshot({ path: resolve(output, `refino-hero-${width}.png`) });
     if ([390, 768, 1440].includes(width)) {
       await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
