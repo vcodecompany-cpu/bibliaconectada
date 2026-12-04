@@ -59,7 +59,11 @@ try {
     assert.equal(await page.locator('main > section').count(), 7);
     assert.equal(await page.locator('.plan.complete').count(), 1);
     assert.equal(await page.locator('.product-list li').count(), 5);
-    assert.equal(await page.locator('.faq-questions details').count(), 9);
+    assert.equal(await page.locator('.faq-questions details').count(), 10);
+    assert.equal(await page.locator('.refund-guarantee').count(), 1);
+    assert.match(await page.locator('.refund-guarantee').innerText(), /Garantia de 30 dias/);
+    assert.equal(await page.locator('.plan.complete h3').innerText(), 'Guia Completo');
+    assert.equal(await page.locator('.plan.essential h3').innerText(), 'Guia Essencial');
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.bonus-grid .bonus').count(), 3);
     assert.equal(await page.locator('.bonus-gift').count(), 1);
@@ -74,7 +78,7 @@ try {
     assert.equal(await page.locator('.plan.essential .plan-art img').count(), 1);
     assert.equal(await page.locator('.bonus-grid .bonus-art img').count(), 3);
     assert.equal(await page.locator('.hero-product-image').count(), 1);
-    const cta = page.locator('.hero').getByRole('link', { name: /quero conhecer os planos/i });
+    const cta = page.locator('.hero').getByRole('link', { name: /quero conhecer os guias/i });
     assert((await cta.boundingBox()).height >= 52);
     const hero = await page.locator('.hero-product-image').boundingBox();
     const headline = await page.locator('.hero h1').boundingBox();
@@ -181,8 +185,8 @@ try {
   });
   await campaignPage.clock.install({ time: new Date('2026-12-03T23:59:00-03:00') });
   await campaignPage.goto(site + '/?utm_source=campanha&utm_campaign=lancamento&email=omitido');
-  const essentialLink = campaignPage.getByRole('link', { name: 'QUERO O PLANO ESSENCIAL' });
-  const completeLink = campaignPage.getByRole('link', { name: 'QUERO GARANTIR O COMPLETO' });
+  const essentialLink = campaignPage.getByRole('link', { name: 'QUERO O GUIA ESSENCIAL' });
+  const completeLink = campaignPage.getByRole('link', { name: 'QUERO O GUIA COMPLETO' });
   assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
   assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
   const banner = campaignPage.locator('.offer-message strong');
