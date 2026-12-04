@@ -1754,3 +1754,54 @@ section[aria-labelledby="bonus"] .bonus-closing {
 @media (max-width: 48rem) {
   section[aria-labelledby="bonus"] .bonus-grid .bonus h3 { min-height: 0; }
 }
+
+/* MVT-001 — official transparent plan mockups (one image per plan). */
+#planos .plan .plan-art.plan-mockup-art {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.5 / 1;
+  padding: .15rem;
+  margin-block: 1rem .8rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 36%, #2f594b, #102b24 82%);
+  border: 1px solid #806b45;
+  border-radius: .5rem;
+}
+#planos .plan.essential .plan-art.plan-mockup-art {
+  background: radial-gradient(circle at 50% 36%, #e9dfc9, #cec4ae 88%);
+  border-color: #d2c39d;
+}
+#planos .plan .plan-art.plan-mockup-art::before {
+  content: none;
+  display: none;
+}
+#planos .plan .plan-art.plan-mockup-art img.plan-mockup {
+  position: static;
+  z-index: auto;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+@media (max-width: 39.99rem) {
+  #planos .plan .plan-art.plan-mockup-art {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.5 / 1;
+  }
+}
