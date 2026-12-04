@@ -983,7 +983,7 @@ section[aria-labelledby="bonus"], #produto, #demonstracao, #oferta, #faq {
 
 /* MVT-001 — centered story hero with single-page gallery */
 .hero.hero-editorial {
-  background: #101d30;
+  background: #102b24;
   color: #f9f7f1;
   padding-block: clamp(2rem, 4.5vw, 4rem) clamp(2.25rem, 5vw, 4rem);
 }
@@ -1018,7 +1018,7 @@ section[aria-labelledby="bonus"], #produto, #demonstracao, #oferta, #faq {
   padding: 0 .12em .065em;
   border-radius: .08em;
   background: #e4b951;
-  color: #101d30;
+  color: #102b24;
   font-style: normal;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
