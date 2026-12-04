@@ -1532,3 +1532,106 @@ section[aria-labelledby="bonus"] .bonus p:not(.eyebrow) { line-height: 1.52; }
   .simple-product .product-list li { padding-block: .95rem; }
   .faq-section .faq-questions summary { font-size: .94rem; }
 }
+
+/* MVT-001 — editorial Method panel (scoped to the demonstrative section). */
+.demonstration .method-feature {
+  width: min(100%, 61rem);
+  margin: clamp(2rem, 4vw, 3rem) auto .5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.7rem);
+  border: 1px solid #34584a;
+  border-radius: .85rem;
+  background: #14382e;
+  color: #f7f1e3;
+  box-shadow: 0 14px 32px rgba(22, 45, 34, .09);
+}
+.demonstration .method-feature-heading { max-width: 44rem; margin: 0 auto 1.7rem; text-align: center; }
+.demonstration .method-feature-heading .eyebrow { margin: 0 0 .65rem; color: #e6c278; }
+.demonstration .method-feature-heading h3 {
+  margin: 0;
+  color: #fff8e9;
+  font-family: var(--serif);
+  font-size: clamp(1.85rem, 3.8vw, 2.7rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.demonstration .method-feature-heading > p:last-child {
+  max-width: 41rem;
+  margin: .9rem auto 0;
+  color: #e4e4d7;
+  font-size: .96rem;
+  line-height: 1.6;
+}
+.demonstration .method-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin-bottom: 1.2rem;
+}
+.demonstration .method-step {
+  display: flex;
+  gap: .85rem;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(.9rem, 2vw, 1.15rem);
+  background: #1c483b;
+  border: 1px solid #416957;
+  border-radius: .45rem;
+}
+.demonstration .method-step-number {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #bda05f;
+  border-radius: 50%;
+  color: #f1d28f;
+  font-size: .73rem;
+  font-weight: 800;
+}
+.demonstration .method-step h4 {
+  margin: .1rem 0 .32rem;
+  color: #fff8e9;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  line-height: 1.2;
+}
+.demonstration .method-step p { margin: 0; color: #e4e4d7; font-size: .86rem; line-height: 1.5; }
+.demonstration .method-example {
+  max-width: 100%;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem);
+  border-left: 3px solid #e2b85b;
+  border-radius: .2rem .45rem .45rem .2rem;
+  background: #f6eddb;
+  color: #1b332a;
+}
+.demonstration .method-example-label {
+  display: block;
+  margin: 0 0 .45rem;
+  color: #795722;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.demonstration .method-example p { margin: 0; font-size: .94rem; line-height: 1.57; }
+.demonstration .method-example-ref { display: inline-block; margin-top: .45rem; font-size: .78rem; color: #6f644e; }
+.demonstration .method-action {
+  display: flex;
+  width: fit-content;
+  margin: 1.3rem auto 0;
+  gap: .5rem;
+  align-items: center;
+  color: #f4d68a;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+.demonstration .method-action:hover { text-decoration: underline; }
+.demonstration .method-action:focus-visible { outline: 2px solid #f4d68a; outline-offset: 5px; }
+@media (max-width: 45rem) {
+  .demonstration .method-feature { border-radius: .65rem; padding: 1.25rem; }
+  .demonstration .method-steps { grid-template-columns: 1fr; gap: .55rem; }
+  .demonstration .method-step { padding: .83rem 1rem; }
+  .demonstration .method-feature-heading { margin-bottom: 1.3rem; }
+}
