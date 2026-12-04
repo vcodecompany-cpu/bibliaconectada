@@ -974,3 +974,9 @@ section[aria-labelledby="bonus"] .bonus-closing {
 section[aria-labelledby="bonus"], #produto, #demonstracao, #oferta, #faq {
   scroll-margin-top: calc(var(--offer-height) + env(safe-area-inset-top, 0px) + 1rem);
 }
+
+/* MVT-001 — compact legitimate benefits CTA */
+.benefits-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem 1.15rem; margin: 1.35rem auto 0; text-align: center; }
+.benefits-cta p { margin: 0; font: 1.08rem/1.4 var(--serif); color: #f7f1e3; }
+.benefits-cta .button { min-height: 3rem; padding-inline: 1.4rem; font-size: .83rem; }
+@media (max-width: 30rem) { .benefits-cta { flex-direction: column; } .benefits-cta .button { width: min(100%, 20rem); } }
