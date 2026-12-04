@@ -1455,3 +1455,80 @@ section[aria-labelledby="bonus"] .bonus p:not(.eyebrow) { line-height: 1.52; }
   .hero-editorial .hero-product { width: min(100%, 28rem); margin-top: .8rem; }
   .demonstration .demo-gallery { width: min(100%, 23rem); }
 }
+
+/* MVT-001 — clean content inventory and straightforward FAQ. */
+.simple-product { background: #efe6d2; }
+.simple-product .wrap { max-width: 64rem; }
+.simple-product .section-heading { max-width: 44rem; margin-bottom: 1.5rem; }
+.simple-product .section-heading h2 { font-size: clamp(2rem, 4.5vw, 3.45rem); }
+.simple-product .section-heading > p:not(.eyebrow) { font-size: 1rem; }
+.simple-product .product-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.2rem;
+  padding: 0; margin: 0; list-style: none;
+  border-top: 1px solid #d0c1a4;
+}
+.simple-product .product-list li {
+  display: flex; gap: .85rem; align-items: flex-start;
+  padding: 1.15rem .15rem;
+  min-width: 0;
+  border-bottom: 1px solid #d0c1a4;
+}
+.simple-product .product-check {
+  display: inline-flex; justify-content: center; align-items: center;
+  flex: 0 0 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: #193c32; color: #f7f1e3;
+  font-weight: 800; font-size: .9rem;
+}
+.simple-product .product-list strong {
+  display: block; font: 1.25rem/1.2 var(--serif); color: #193c32;
+}
+.simple-product .product-list p { margin: .4rem 0 0; font-size: .92rem; line-height: 1.55; color: #504b40; }
+.simple-product .product-exclusive { color: #725426; font-weight: 750; white-space: nowrap; }
+.simple-product .product-footnote { max-width: 51rem; margin: 1rem 0 0; font-size: .81rem; color: #625a4c; }
+.faq-section { background: #fffdf8; }
+.faq-section .faq {
+  display: block; max-width: 54rem;
+}
+.faq-section h2 {
+  margin-bottom: 1.45rem;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  text-align: center;
+}
+.faq-section .faq-questions { width: 100%; }
+.faq-section .faq-questions details {
+  border: 0;
+  border-top: 1px solid #d7c7a9;
+}
+.faq-section .faq-questions details:last-child { border-bottom: 1px solid #d7c7a9; }
+.faq-section .faq-questions summary {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1.2rem; min-height: 3.8rem;
+  padding: 1rem 0;
+  list-style: none; cursor: pointer;
+  color: #26231e; font-size: 1rem; line-height: 1.45; font-weight: 700;
+}
+.faq-section .faq-questions summary::-webkit-details-marker { display: none; }
+.faq-section .faq-questions summary::after {
+  content: "+"; flex: none;
+  font: 400 1.35rem/1 sans-serif; color: #806228;
+}
+.faq-section .faq-questions details[open] summary::after { content: "−"; }
+.faq-section .faq-questions details p {
+  margin: -.15rem 0 0;
+  padding: 0 1.5rem 1.15rem 0;
+  color: #554f44;
+  font-size: .96rem; line-height: 1.55;
+}
+.faq-section .faq-final-action {
+  max-width: 28rem;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+.faq-section .faq-final-action > p:first-child { font: 1.28rem/1.4 var(--serif); }
+.faq-section .faq-final-action .button { width: 100%; margin-top: .8rem; }
+@media(max-width: 44rem) {
+  .simple-product .product-list { grid-template-columns: minmax(0,1fr); }
+  .simple-product .product-list li { padding-block: .95rem; }
+  .faq-section .faq-questions summary { font-size: .94rem; }
+}

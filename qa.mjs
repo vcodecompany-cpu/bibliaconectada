@@ -58,6 +58,8 @@ try {
     assert.equal(await page.locator('[data-checkout]:disabled').count(), 2);
     assert.equal(await page.locator('main > section').count(), 7);
     assert.equal(await page.locator('.plan.complete').count(), 1);
+    assert.equal(await page.locator('.product-list li').count(), 5);
+    assert.equal(await page.locator('.faq-questions details').count(), 9);
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.bonus-grid .bonus').count(), 3);
     assert.equal(await page.locator('.bonus-gift').count(), 1);
