@@ -54,8 +54,14 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), `Overflow a ${width}px`);
     const complete = await page.locator('.complete').boundingBox();
     const essential = await page.locator('.essential').boundingBox();
-    assert(width < 640 ? complete.y < essential.y : essential.x < complete.x);
+    assert(width < 640 ? complete.y < essential.y : complete.x < essential.x, `Complete must appear first at ${width}px`);
     assert.equal(await page.locator('[data-checkout]:disabled').count(), 2);
+    assert.equal(await page.locator('main > section').count(), 8);
+    assert.equal(await page.locator('.plan.complete').count(), 1);
+    assert.equal(await page.locator('.plan.essential').count(), 1);
+    assert.equal(await page.locator('.bonus-grid .bonus').count(), 3);
+    assert.equal(await page.locator('.slides .slide').count(), 6);
+    assert(!/\\b(?:89|108|132)\\s+páginas\\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
     assert.equal(await page.locator('.hero img').count(), 1);
     const cta = page.locator('.hero').getByRole('link', { name: /quero garantir meu acesso/i });
     assert((await cta.boundingBox()).height >= 52);
