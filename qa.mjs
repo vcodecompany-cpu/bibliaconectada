@@ -66,20 +66,21 @@ try {
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.slides .slide').count(), 6);
     assert(!/\b(?:89|108|132)\s+páginas\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
-    assert.equal(await page.locator('.hero-gallery .slide img').count(), 6);
+    assert.equal(await page.locator('.hero-product-image').count(), 1);
+    assert.equal(await page.locator('.demo-gallery .slide img').count(), 6);
     assert.equal(await page.locator('.plan.complete .plan-art img').count(), 4);
     assert.equal(await page.locator('.plan.essential .plan-art img').count(), 3);
     assert.equal(await page.locator('.bonus-grid .bonus-art img').count(), 3);
-    assert.equal(await page.locator('.hero-preview-label').count(), 1);
+    assert.equal(await page.locator('.hero-product-image').count(), 1);
     const cta = page.locator('.hero').getByRole('link', { name: /quero conhecer os planos/i });
     assert((await cta.boundingBox()).height >= 52);
-    const hero = await page.locator('.hero-gallery .slide img').first().boundingBox();
+    const hero = await page.locator('.hero-product-image').boundingBox();
     const headline = await page.locator('.hero h1').boundingBox();
     assert(headline.y + headline.height <= hero.y, `Headline must precede visual at ${width}px`);
-    assert.deepEqual(await page.locator('.hero-gallery .slide img').first().evaluate(async image => {
+    assert.deepEqual(await page.locator('.hero-product-image').evaluate(async image => {
       await image.decode();
       return [image.naturalWidth, image.naturalHeight];
-    }), [720, 1018]);
+    }), [1536, 1024]);
     await page.screenshot({ path: resolve(output, `refino-hero-${width}.png`) });
     if ([390, 768, 1440].includes(width)) {
       await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
@@ -91,7 +92,7 @@ try {
     }
     const metrics = await page.evaluate(() => ({
       ...window.audit,
-      heroArt: Math.round(document.querySelector('.hero-gallery .slide img').getBoundingClientRect().width),
+      heroArt: Math.round(document.querySelector('.hero-product-image').getBoundingClientRect().width),
       heroCTA: Math.round(document.querySelector('.hero .button').getBoundingClientRect().top),
     }));
     const header = page.locator('.mast');
@@ -124,7 +125,7 @@ try {
     const paired = false; // one focused sample at every breakpoint in the centered hero
     assert.equal(await page.locator('#gallery-count').textContent(), paired ? '1–2 de 6' : '1 de 6');
     if ([390, 768, 1440].includes(width)) {
-      await page.locator('.hero-gallery').evaluate(node => node.scrollIntoView({ block: 'center' }));
+      await page.locator('.demo-gallery').evaluate(node => node.scrollIntoView({ block: 'center' }));
       await page.screenshot({ path: resolve(output, `demonstrativo-${width}.png`) });
     }
     if (width === 390) {

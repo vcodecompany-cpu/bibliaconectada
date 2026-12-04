@@ -1357,3 +1357,101 @@ section[aria-labelledby="bonus"] .bonus p:not(.eyebrow) { line-height: 1.52; }
   section[aria-labelledby="bonus"] .bonus-art { min-height: 15rem; }
   #planos .plan .plan-art { height: clamp(13rem, 57vw, 15rem); }
 }
+
+/* MVT-001 • Hero mockup oficial e galeria de amostras abaixo da primeira dobra. */
+.hero-editorial .hero-product {
+  width: min(100%, 46rem);
+  margin: 1.15rem auto .3rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.hero-editorial .hero-product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 20px rgba(0,0,0,.14));
+}
+.hero-editorial .hero-action { margin-top: .4rem; }
+.demonstration .demo-gallery {
+  position: relative;
+  width: min(100%, 34rem);
+  margin: 0 auto 2rem;
+  padding-inline: clamp(1.3rem, 4vw, 2.3rem);
+  isolation: isolate;
+}
+.demonstration .demo-gallery .slides {
+  --visible-pages: 1;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.demonstration .demo-gallery .slides::-webkit-scrollbar { display: none; }
+.demonstration .demo-gallery .slide { flex: 0 0 100%; min-width: 0; }
+.demonstration .demo-gallery .slide a {
+  display: block;
+  border: 1px solid #d1b986;
+  border-radius: .25rem;
+  overflow: hidden;
+  box-shadow: 0 9px 25px rgba(18,43,35,.09);
+}
+.demonstration .demo-gallery .slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 1018;
+  object-fit: contain;
+}
+.demonstration .demo-gallery .controls {
+  position: absolute;
+  z-index: 2;
+  top: 43%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.demonstration .demo-gallery .controls button {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #d5c4a8;
+  border-radius: 50%;
+  background: #fffaf0;
+  color: #173a30;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  pointer-events: auto;
+}
+.demonstration .demo-gallery .controls button[aria-disabled="true"] { opacity: .45; }
+.demonstration .demo-gallery .controls span {
+  position: absolute;
+  top: -2rem;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: .8rem;
+  width: fit-content;
+}
+.demonstration .demo-gallery .sample-hint {
+  margin: .35rem 0 .75rem;
+  text-align: center;
+}
+.demonstration .method-intro {
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+.demonstration .method-intro h3 { color: var(--forest); font-size: clamp(1.5rem, 3.1vw, 2.15rem); }
+@media (max-width: 39.99rem) {
+  .hero-editorial .hero-product { width: min(100%, 28rem); margin-top: .8rem; }
+  .demonstration .demo-gallery { width: min(100%, 23rem); }
+}
