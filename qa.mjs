@@ -67,6 +67,10 @@ try {
     assert.equal(await page.locator('.slides .slide').count(), 6);
     assert(!/\b(?:89|108|132)\s+páginas\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
     assert.equal(await page.locator('.hero-gallery .slide img').count(), 6);
+    assert.equal(await page.locator('.plan.complete .plan-art img').count(), 4);
+    assert.equal(await page.locator('.plan.essential .plan-art img').count(), 3);
+    assert.equal(await page.locator('.bonus-grid .bonus-art img').count(), 3);
+    assert.equal(await page.locator('.hero-preview-label').count(), 1);
     const cta = page.locator('.hero').getByRole('link', { name: /quero conhecer os planos/i });
     assert((await cta.boundingBox()).height >= 52);
     const hero = await page.locator('.hero-gallery .slide img').first().boundingBox();
