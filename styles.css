@@ -1895,3 +1895,57 @@ section[aria-labelledby="bonus"] .bonus-closing {
 #planos .plan.complete .plan-art.plan-mockup-art img.plan-mockup { transform: scale(1.13); transform-origin: center center; }
 @media (max-width: 53rem) { .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 37rem) { .testimonials-grid { grid-template-columns: 1fr; } .testimonial { padding: 1rem .25rem 1.15rem; } .testimonial blockquote { font-size: 1rem; } #planos .plan.complete .plan-art.plan-mockup-art img.plan-mockup { transform: scale(1.1); } }
+
+/* MVT-001 — refined social proof cards from approved visual reference. */
+.testimonials-section { background: #fffcf7; }
+.testimonials-section .wrap { max-width: 73rem; }
+.testimonials-section .testimonials-heading { max-width: 64rem; margin-bottom: clamp(1.65rem, 3.2vw, 2.5rem); }
+.testimonials-section .testimonials-heading .eyebrow {
+  display: flex; align-items: center; justify-content: center; gap: 1.1rem;
+  margin-bottom: .75rem; color: #91691f; font-weight: 800; letter-spacing: .15em;
+}
+.testimonials-section .testimonials-heading .eyebrow::before,
+.testimonials-section .testimonials-heading .eyebrow::after {
+  content: ""; width: clamp(1.8rem, 4vw, 3.2rem); height: 1px; background: #b38a43;
+}
+.testimonials-section .testimonials-heading h2 {
+  max-width: 27ch; margin-inline: auto; color: #14382e; font-size: clamp(2rem, 3.8vw, 3.25rem);
+}
+.testimonials-section .testimonials-heading p:last-child {
+  max-width: 39rem; color: #655a4b; line-height: 1.5;
+}
+.testimonials-section .testimonials-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.6vw, 1.35rem); align-items: stretch;
+}
+.testimonials-section .testimonial {
+  display: flex; flex-direction: column; min-width: 0; margin: 0;
+  padding: clamp(1.05rem, 2.1vw, 1.5rem);
+  border: 1px solid #decba9; border-radius: .8rem; background: #fffaf1;
+  box-shadow: 0 5px 18px rgba(30, 52, 38, .04);
+}
+.testimonials-section .testimonial-rating {
+  display: flex; gap: .65rem; align-items: baseline; min-height: 1.55rem;
+  color: #a77723; line-height: 1.2; font-size: 1.16rem; white-space: nowrap;
+}
+.testimonials-section .testimonial-rating span:last-child {
+  font-size: .77rem; color: #32453b; font-weight: 600;
+}
+.testimonials-section .testimonial blockquote {
+  flex: 1; margin: .65rem 0 1.1rem; padding: 0; color: #242b25;
+  font-family: var(--serif); font-size: clamp(.98rem, 1.24vw, 1.08rem); line-height: 1.5;
+}
+.testimonials-section .testimonial blockquote p { margin: 0; }
+.testimonials-section .testimonial figcaption {
+  margin-top: auto; padding-top: .85rem; border-top: 1px solid #e4d1b1;
+  color: #14382e; font-size: .9rem; font-weight: 750;
+}
+@media (max-width: 53rem) {
+  .testimonials-section .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 37rem) {
+  .testimonials-section .testimonials-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .testimonials-section .testimonial { padding: 1rem 1.05rem; }
+  .testimonials-section .testimonial blockquote { font-size: 1rem; margin-bottom: .9rem; }
+  .testimonials-section .testimonials-heading .eyebrow { gap: .6rem; }
+}

@@ -62,6 +62,7 @@ try {
     assert.equal(await page.locator('.faq-questions details').count(), 10);
     assert.equal(await page.locator('.refund-guarantee').count(), 1);
     assert.equal(await page.locator('.testimonials-grid .testimonial').count(), 6);
+    assert.equal(await page.locator('.testimonials-grid .testimonial figcaption').count(), 6);
     assert.equal(await page.locator('.testimonial-rating[aria-label="5 de 5 estrelas"]').count(), 5);
     assert.equal(await page.locator('.testimonial-rating[aria-label="4 de 5 estrelas"]').count(), 1);
     assert.equal(await page.locator('.testimonial-rating[aria-label="3 de 5 estrelas"]').count(), 0);
