@@ -60,6 +60,10 @@ try {
     assert.equal(await page.locator('.plan.complete').count(), 1);
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.bonus-grid .bonus').count(), 3);
+    assert.equal(await page.locator('.bonus-gift').count(), 1);
+    assert.equal(await page.locator('.comparison').count(), 0);
+    assert.equal(await page.locator('.plan.complete').count(), 1);
+    assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.slides .slide').count(), 6);
     assert(!/\b(?:89|108|132)\s+páginas\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
     assert.equal(await page.locator('.hero img').count(), 1);
@@ -175,11 +179,11 @@ try {
   assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
   assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
   const banner = campaignPage.locator('.offer-message strong');
-  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE');
+  assert.equal(await banner.textContent(), 'BÍBLIA CONECTADA • GUIA DIGITAL A PARTIR DE R$ 9,90');
   await campaignPage.clock.fastForward(61_000);
-  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE');
+  assert.equal(await banner.textContent(), 'BÍBLIA CONECTADA • GUIA DIGITAL A PARTIR DE R$ 9,90');
   await campaignPage.reload();
-  assert.equal(await banner.textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE');
+  assert.equal(await banner.textContent(), 'BÍBLIA CONECTADA • GUIA DIGITAL A PARTIR DE R$ 9,90');
   await campaignPage.close();
   console.log(JSON.stringify(report, null, 2));
   await writeFile(resolve(output, 'resultado.json'), JSON.stringify(report, null, 2));
