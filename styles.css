@@ -1949,3 +1949,48 @@ section[aria-labelledby="bonus"] .bonus-closing {
   .testimonials-section .testimonial blockquote { font-size: 1rem; margin-bottom: .9rem; }
   .testimonials-section .testimonials-heading .eyebrow { gap: .6rem; }
 }
+
+/* MVT-001 — truthful included vs exclusive feature comparison. */
+#planos .plan .guide-feature-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  margin: 1rem 0 1.3rem;
+  padding: 0;
+  list-style: none;
+}
+#planos .plan .guide-feature-list .guide-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .15rem 0;
+  margin: 0;
+  list-style: none;
+  line-height: 1.4;
+  font-size: clamp(.83rem, 1.15vw, .92rem);
+}
+#planos .guide-feature .guide-feature-icon {
+  flex: 0 0 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: .06rem;
+}
+#planos .plan.complete .guide-feature-icon { color: #edc871; font-weight: 900; }
+#planos .plan.essential .guide-feature-included .guide-feature-icon { color: #207c55; font-weight: 900; }
+#planos .plan.essential .guide-feature-locked {
+  color: #786e60;
+}
+#planos .plan.essential .guide-feature-locked .guide-feature-icon { color: #8b806f; }
+#planos .guide-feature-locked small {
+  display: block;
+  margin-top: .12rem;
+  color: #776d60;
+  font-size: .71rem;
+  line-height: 1.35;
+}
+@media(max-width: 40rem) {
+  #planos .plan .guide-feature-list { gap: .4rem; }
+}

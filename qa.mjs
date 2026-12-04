@@ -70,6 +70,10 @@ try {
     assert.equal(await page.locator('.plan.complete h3').innerText(), 'Guia Completo');
     assert.equal(await page.locator('.plan.essential h3').innerText(), 'Guia Essencial');
     assert.equal(await page.locator('.plan.essential').count(), 1);
+    assert.equal(await page.locator('.plan.complete .guide-feature-included').count(), 7);
+    assert.equal(await page.locator('.plan.essential .guide-feature-included').count(), 4);
+    assert.equal(await page.locator('.plan.essential .guide-feature-locked').count(), 3);
+    assert.equal(await page.locator('.plan.complete .guide-feature-locked').count(), 0);
     assert.equal(await page.locator('.bonus-grid .bonus').count(), 3);
     assert.equal(await page.locator('.bonus-gift').count(), 1);
     assert.equal(await page.locator('.comparison').count(), 0);
