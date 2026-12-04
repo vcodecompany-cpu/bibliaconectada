@@ -1994,3 +1994,24 @@ section[aria-labelledby="bonus"] .bonus-closing {
 @media(max-width: 40rem) {
   #planos .plan .guide-feature-list { gap: .4rem; }
 }
+
+/* MVT-001 — one-line, compact mobile promotional bar. */
+.mast .offer-message .offer-mobile { display: none; }
+@media (max-width: 48.99rem) {
+  :root { --offer-height: 35px; }
+  .mast .offer-message {
+    min-height: var(--offer-height);
+    padding: .36rem .65rem;
+    gap: .35rem;
+    font-size: clamp(.68rem, 2.7vw, .85rem);
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .mast .offer-message svg {
+    width: .94em;
+    height: .94em;
+  }
+  .mast .offer-message .offer-desktop { display: none; }
+  .mast .offer-message .offer-mobile { display: inline; }
+}
