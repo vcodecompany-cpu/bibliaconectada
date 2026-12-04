@@ -1,7 +1,7 @@
 'use strict';
 
 // Populate only with the two approved HTTPS destinations.
-const checkoutConfig = Object.freeze({ essencial: '', completo: '' });
+const checkoutConfig = Object.freeze({ essencial: '', completo: 'https://pay.cakto.com.br/p2ng8uw_1411594' });
 const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'];
 
 function checkoutUrl(raw) {
@@ -18,7 +18,7 @@ const checkoutDestinations = {
   completo: checkoutUrl(checkoutConfig.completo),
 };
 
-if (checkoutDestinations.essencial && checkoutDestinations.completo &&
+if (!checkoutDestinations.essencial || !checkoutDestinations.completo ||
     checkoutDestinations.essencial.href !== checkoutDestinations.completo.href) {
   const campaign = new URLSearchParams(window.location.search);
   for (const button of document.querySelectorAll('[data-checkout]')) {
