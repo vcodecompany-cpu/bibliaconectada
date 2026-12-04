@@ -880,35 +880,35 @@ html { scroll-behavior: smooth; }
   .hero h1 { font-size: 1.95rem; }
 }
 /* Present the real bonus covers as a cohesive and clearly exclusive gift set. */
-#bonus { color: #12352b; }
-#bonus .bonus-heading {
+section[aria-labelledby="bonus"] { color: #12352b; }
+section[aria-labelledby="bonus"] .bonus-heading {
   max-width: 44rem;
   margin: 0 auto clamp(1.25rem, 3vw, 2rem);
   text-align: center;
 }
-#bonus .bonus-heading > p:not(.eyebrow):not(.bonus-gift) { margin-inline: auto; }
-#bonus .bonus-heading .eyebrow { margin: .25rem 0 .6rem; }
-#bonus .bonus-gift {
+section[aria-labelledby="bonus"] .bonus-heading > p:not(.eyebrow):not(.bonus-gift) { margin-inline: auto; }
+section[aria-labelledby="bonus"] .bonus-heading .eyebrow { margin: .25rem 0 .6rem; }
+section[aria-labelledby="bonus"] .bonus-gift {
   display: block;
   width: fit-content;
   margin: 0 auto .4rem;
   font-size: clamp(2rem, 4vw, 2.75rem);
   line-height: 1.15;
 }
-#bonus h2 { font-size: clamp(2rem, 4.1vw, 3.3rem); line-height: 1.13; }
-#bonus .bonus-grid {
+section[aria-labelledby="bonus"] h2 { font-size: clamp(2rem, 4.1vw, 3.3rem); line-height: 1.13; }
+section[aria-labelledby="bonus"] .bonus-grid {
   max-width: 68rem;
   margin-inline: auto;
   gap: clamp(.8rem, 2vw, 1.35rem);
 }
-#bonus .bonus {
+section[aria-labelledby="bonus"] .bonus {
   padding: clamp(.85rem, 2vw, 1.2rem);
   border: 1px solid #d6c8ae;
   border-radius: .65rem;
   background: #fcf9f2;
   box-shadow: 0 9px 23px rgba(26, 40, 30, .06);
 }
-#bonus .bonus-art {
+section[aria-labelledby="bonus"] .bonus-art {
   display: grid;
   place-items: center;
   min-height: clamp(12.5rem, 23vw, 15rem);
@@ -917,15 +917,15 @@ html { scroll-behavior: smooth; }
   border-radius: .4rem;
   background: #16372d;
 }
-#bonus .bonus-art img {
+section[aria-labelledby="bonus"] .bonus-art img {
   width: clamp(7.5rem, 52%, 10.2rem);
   max-width: 10.2rem;
   transform: rotate(-3deg);
   box-shadow: 4px 12px 20px rgba(0, 0, 0, .22);
 }
-#bonus .bonus:nth-child(2) .bonus-art img { transform: rotate(3deg); }
-#bonus .bonus:nth-child(3) .bonus-art img { transform: rotate(-2deg); }
-#bonus .bonus .eyebrow {
+section[aria-labelledby="bonus"] .bonus:nth-child(2) .bonus-art img { transform: rotate(3deg); }
+section[aria-labelledby="bonus"] .bonus:nth-child(3) .bonus-art img { transform: rotate(-2deg); }
+section[aria-labelledby="bonus"] .bonus .eyebrow {
   display: flex;
   align-items: center;
   gap: .4rem;
@@ -933,10 +933,10 @@ html { scroll-behavior: smooth; }
   color: #765729;
   font-size: .73rem;
 }
-#bonus .bonus .eyebrow span { font-size: 1.15rem; line-height: 1; }
-#bonus .bonus h3 { font-size: clamp(1.27rem, 2vw, 1.55rem); }
-#bonus .bonus p:not(.eyebrow) { font-size: .9rem; line-height: 1.5; }
-#bonus .bonus-closing {
+section[aria-labelledby="bonus"] .bonus .eyebrow span { font-size: 1.15rem; line-height: 1; }
+section[aria-labelledby="bonus"] .bonus h3 { font-size: clamp(1.27rem, 2vw, 1.55rem); }
+section[aria-labelledby="bonus"] .bonus p:not(.eyebrow) { font-size: .9rem; line-height: 1.5; }
+section[aria-labelledby="bonus"] .bonus-closing {
   max-width: 32rem;
   margin: 1.2rem auto 0;
   padding: .65rem 1rem;
@@ -971,6 +971,6 @@ html { scroll-behavior: smooth; }
 #planos .plan li { margin-bottom: .35rem; }
 #planos .plan-action .button { min-height: 3.35rem; }
 /* Linkable sections are clearer for the sticky promotional header. */
-#bonus, #produto, #demonstracao, #oferta, #faq {
+section[aria-labelledby="bonus"], #produto, #demonstracao, #oferta, #faq {
   scroll-margin-top: calc(var(--offer-height) + env(safe-area-inset-top, 0px) + 1rem);
 }
