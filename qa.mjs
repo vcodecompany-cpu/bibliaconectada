@@ -66,16 +66,16 @@ try {
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.slides .slide').count(), 6);
     assert(!/\b(?:89|108|132)\s+páginas\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
-    assert.equal(await page.locator('.hero img').count(), 1);
-    const cta = page.locator('.hero').getByRole('link', { name: /quero garantir meu acesso/i });
+    assert.equal(await page.locator('.hero-gallery .slide img').count(), 6);
+    const cta = page.locator('.hero').getByRole('link', { name: /quero conhecer os planos/i });
     assert((await cta.boundingBox()).height >= 52);
-    const hero = await page.locator('.hero-mockup').boundingBox();
-    const idea = await page.locator('.hero .idea').boundingBox();
-    if (width < 784) assert(hero.y + hero.height <= idea.y);
-    assert.deepEqual(await page.locator('.hero-mockup').evaluate(async (image) => {
+    const hero = await page.locator('.hero-gallery .slide img').first().boundingBox();
+    const headline = await page.locator('.hero h1').boundingBox();
+    assert(headline.y + headline.height <= hero.y, `Headline must precede visual at ${width}px`);
+    assert.deepEqual(await page.locator('.hero-gallery .slide img').first().evaluate(async image => {
       await image.decode();
       return [image.naturalWidth, image.naturalHeight];
-    }), [1536, 1024]);
+    }), [720, 1018]);
     await page.screenshot({ path: resolve(output, `refino-hero-${width}.png`) });
     if ([390, 768, 1440].includes(width)) {
       await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
@@ -87,7 +87,7 @@ try {
     }
     const metrics = await page.evaluate(() => ({
       ...window.audit,
-      heroArt: Math.round(document.querySelector('.hero-mockup').getBoundingClientRect().width),
+      heroArt: Math.round(document.querySelector('.hero-gallery .slide img').getBoundingClientRect().width),
       heroCTA: Math.round(document.querySelector('.hero .button').getBoundingClientRect().top),
     }));
     const header = page.locator('.mast');
@@ -117,10 +117,10 @@ try {
     await page.keyboard.press('Enter');
     assert(await page.locator('details').first().evaluate(node => node.open));
     const next = page.getByRole('button', { name: 'Próxima página' });
-    const paired = width >= 768;
+    const paired = false; // one focused sample at every breakpoint in the centered hero
     assert.equal(await page.locator('#gallery-count').textContent(), paired ? '1–2 de 6' : '1 de 6');
     if ([390, 768, 1440].includes(width)) {
-      await page.locator('#demonstracao').evaluate(node => node.scrollIntoView({ block: 'center' }));
+      await page.locator('.hero-gallery').evaluate(node => node.scrollIntoView({ block: 'center' }));
       await page.screenshot({ path: resolve(output, `demonstrativo-${width}.png`) });
     }
     if (width === 390) {
