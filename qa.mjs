@@ -61,10 +61,10 @@ try {
     assert.equal(await page.locator('.product-list li').count(), 5);
     assert.equal(await page.locator('.faq-questions details').count(), 10);
     assert.equal(await page.locator('.refund-guarantee').count(), 1);
-    assert.equal(await page.locator('.testimonials-grid .testimonial').count(), 8);
+    assert.equal(await page.locator('.testimonials-grid .testimonial').count(), 6);
     assert.equal(await page.locator('.testimonial-rating[aria-label="5 de 5 estrelas"]').count(), 5);
-    assert.equal(await page.locator('.testimonial-rating[aria-label="4 de 5 estrelas"]').count(), 2);
-    assert.equal(await page.locator('.testimonial-rating[aria-label="3 de 5 estrelas"]').count(), 1);
+    assert.equal(await page.locator('.testimonial-rating[aria-label="4 de 5 estrelas"]').count(), 1);
+    assert.equal(await page.locator('.testimonial-rating[aria-label="3 de 5 estrelas"]').count(), 0);
     assert.match(await page.locator('.refund-guarantee').innerText(), /Garantia de 30 dias/);
     assert.equal(await page.locator('.plan.complete h3').innerText(), 'Guia Completo');
     assert.equal(await page.locator('.plan.essential h3').innerText(), 'Guia Essencial');
