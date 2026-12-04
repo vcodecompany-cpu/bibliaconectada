@@ -82,6 +82,15 @@ try {
     assert.equal(await page.locator('.plan.complete').count(), 1);
     assert.equal(await page.locator('.plan.essential').count(), 1);
     assert.equal(await page.locator('.slides .slide').count(), 6);
+    assert.deepEqual(await page.locator('#amostras .slide > a').evaluateAll(links =>
+      links.map(link => link.getAttribute('href'))), [
+      'assets/preview-v2-metodo-3-conexoes.webp',
+      'assets/preview-v2-genesis.webp',
+      'assets/preview-v2-mateus.webp',
+      'assets/preview-v2-promessa-genealogia.webp',
+      'assets/preview-v2-origens-familias.webp',
+      'assets/preview-v2-salmos.webp',
+    ]);
     assert(!/\b(?:89|108|132)\s+páginas\b/i.test(await page.locator('main').innerText()), 'Page counts must not appear in sales copy');
     assert.equal(await page.locator('.hero-product-image').count(), 1);
     assert.equal(await page.locator('.demo-gallery .slide img').count(), 6);
@@ -170,15 +179,15 @@ try {
     await page.keyboard.press('End');
     await page.waitForFunction(label => document.querySelector('#gallery-count').textContent === label, paired ? '5–6 de 6' : '6 de 6');
     assert.equal(await next.getAttribute('aria-disabled'), 'true');
-    const sampleLink = page.getByRole('link', { name: /Abrir imagem ampliada: Geografia/ });
+    const sampleLink = page.getByRole('link', { name: 'Abrir imagem ampliada: Salmos' });
     await sampleLink.click();
     const preview = page.getByRole('dialog');
     assert(await preview.isVisible());
-    assert.match(await preview.locator('img').getAttribute('src'), /\/assets\/editorial-geografia\.webp$/);
+    assert.match(await preview.locator('img').getAttribute('src'), /\/assets\/preview-v2-salmos\.webp$/);
     assert.equal(await preview.locator('img').evaluate(async image => {
       await image.decode();
       return image.naturalWidth;
-    }), 1072);
+    }), 1440);
     await preview.getByRole('button', { name: 'Ampliar' }).click();
     assert.equal(await preview.getByRole('button', { name: 'Ajustar à tela' }).getAttribute('aria-pressed'), 'true');
     await page.keyboard.press('Escape');
