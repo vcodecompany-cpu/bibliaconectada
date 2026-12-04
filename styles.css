@@ -1878,3 +1878,20 @@ section[aria-labelledby="bonus"] .bonus-closing {
 @media (max-width: 27rem) {
   #planos .refund-guarantee { flex-direction: column; text-align: center; }
 }
+
+/* MVT-001 — sourced WhatsApp review display and Complete-guide visual focus. */
+.testimonials-section { background: #fffdf8; }
+.testimonials-section .wrap { max-width: 70rem; }
+.testimonials-section .testimonials-heading { max-width: 47rem; margin: 0 auto clamp(1.4rem, 3vw, 2rem); text-align: center; }
+.testimonials-section .testimonials-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.16; text-wrap: balance; }
+.testimonials-section .testimonials-heading p:last-child { margin-inline: auto; max-width: 34rem; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1rem, 2vw, 1.7rem); }
+.testimonial { min-width: 0; margin: 0; padding: 1.2rem 1.05rem 1.3rem; border-bottom: 1px solid #e1d4bd; background: transparent; }
+.testimonial-rating { display: flex; align-items: center; gap: .65rem; color: #a67624; font-weight: 700; letter-spacing: .07em; font-size: 1.08rem; }
+.testimonial-rating span:last-child { color: #6e604a; letter-spacing: 0; font-size: .75rem; font-weight: 600; }
+.testimonial blockquote { margin: .65rem 0 .55rem; padding: 0; border: 0; color: #2a2924; font-family: var(--serif); font-size: clamp(.97rem, 1.25vw, 1.06rem); font-weight: 400; line-height: 1.52; }
+.testimonial blockquote p { margin: 0; }
+.testimonial figcaption { color: #665b4c; font-size: .8rem; font-weight: 650; }
+#planos .plan.complete .plan-art.plan-mockup-art img.plan-mockup { transform: scale(1.13); transform-origin: center center; }
+@media (max-width: 53rem) { .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 37rem) { .testimonials-grid { grid-template-columns: 1fr; } .testimonial { padding: 1rem .25rem 1.15rem; } .testimonial blockquote { font-size: 1rem; } #planos .plan.complete .plan-art.plan-mockup-art img.plan-mockup { transform: scale(1.1); } }
