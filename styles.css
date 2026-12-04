@@ -2043,3 +2043,14 @@ section[aria-labelledby="bonus"] .bonus-closing {
   .mast .offer-dot { width: .25rem; height: .25rem; }
   .mast .offer-cta { min-height: 1.5rem; padding: .2rem .42rem; font-size: clamp(.58rem, 2.3vw, .72rem); }
 }
+
+/* MVT-001 — concise persona fit */
+.audience-fit-section { background:#fffcf7; }
+.audience-fit-layout { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:center; gap:clamp(1.5rem,5vw,4.5rem); max-width:67rem; }
+.audience-fit-heading h2 { color:#163d31; font-size:clamp(2rem,4vw,3.1rem); line-height:1.13; }
+.audience-fit-heading > p:last-child { margin-top:.8rem; color:#675b4a; line-height:1.55; }
+.audience-fit-list { margin:0; padding:0; list-style:none; display:grid; gap:0; }
+.audience-fit-list li { display:grid; grid-template-columns:1.5rem minmax(0,1fr); gap:.65rem; padding:.7rem 0; border-bottom:1px solid #e1d3b9; line-height:1.5; color:#2d352c; font-size:clamp(.88rem,1.25vw,.98rem); }
+.audience-fit-list li:first-child { border-top:1px solid #e1d3b9; }
+.audience-fit-list li span { color:#2b7855; font-weight:900; }
+@media(max-width:45rem) { .audience-fit-layout { grid-template-columns:1fr; gap:1.1rem; } .audience-fit-list li { padding:.65rem 0; } }
