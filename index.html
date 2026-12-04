@@ -36,71 +36,64 @@
   </p>
 </header>
 <main id="conteudo">
-  <section class="hero" id="inicio" aria-labelledby="promessa">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Bíblia Conectada</p>
-        <h1 id="promessa">Entenda como a Bíblia <em>se conecta</em> de Gênesis a Apocalipse.</h1>
-      </div>
-      <figure class="hero-art">
-        <img class="hero-mockup" src="assets/mockup-biblia-conectada-guia-visual-integrado.png"
-          width="1536" height="1024" alt="Bíblia Conectada, Plano Essencial, com amostras da linha do tempo, de Gênesis e do Método das 3 Conexões Bíblicas" fetchpriority="high">
-      </figure>
+  <section class="hero hero-editorial" id="inicio" aria-labelledby="promessa">
+    <div class="wrap hero-story">
+      <p class="eyebrow">Bíblia Conectada</p>
+      <h1 id="promessa">Entenda a Bíblia de Gênesis a Apocalipse <em>conectando cada história.</em></h1>
+      <p class="hero-subhead">Um guia visual para compreender <strong>quando aconteceu, o que significa e como se conecta</strong> — com o Método das 3 Conexões Bíblicas.</p>
+      <div class="gallery hero-gallery" role="region" aria-label="Amostras reais da Bíblia Conectada">
+              <div class="controls" hidden>
+                <button type="button" data-step="-1" aria-controls="amostras" aria-label="Página anterior">←</button>
+                <span id="gallery-count" aria-live="polite" aria-atomic="true"></span>
+                <button type="button" data-step="1" aria-controls="amostras" aria-label="Próxima página">→</button>
+              </div>
+              <p class="sample-hint">Deslize para explorar • Toque na página para ampliar</p>
+              
+              <div class="slides" id="amostras" tabindex="0" aria-label="Páginas demonstrativas">
+                <figure class="slide">
+                  <a href="assets/editorial-cronologia.webp" aria-label="Abrir imagem ampliada: Linha do tempo — Origens e famílias"><img src="assets/editorial-cronologia-720.webp" srcset="assets/editorial-cronologia-720.webp 720w, assets/editorial-cronologia.webp 1072w" sizes="(min-width: 768px) 410px, calc(100vw - 72px)" width="720" height="1018" alt="Linha do tempo — Origens e famílias" loading="eager" fetchpriority="high" decoding="async"></a>
+                  <figcaption>Linha do tempo — Origens e famílias</figcaption>
+                </figure>
+                <figure class="slide">
+                  <a href="assets/editorial-genesis.webp" aria-label="Abrir imagem ampliada: Livros da Bíblia — Gênesis"><img src="assets/editorial-genesis-720.webp" srcset="assets/editorial-genesis-720.webp 720w, assets/editorial-genesis.webp 1072w" sizes="(min-width: 768px) 410px, calc(100vw - 72px)" width="720" height="1018" alt="Livros da Bíblia — Gênesis" loading="lazy" decoding="async"></a>
+                  <figcaption>Livros da Bíblia — Gênesis</figcaption>
+                </figure>
+                <figure class="slide">
+                  <a href="assets/editorial-conexoes.webp" aria-label="Abrir imagem ampliada: Mapas de conexões — Da família ao povo"><img src="assets/editorial-conexoes-720.webp" srcset="assets/editorial-conexoes-720.webp 720w, assets/editorial-conexoes.webp 1072w" sizes="(min-width: 768px) 410px, calc(100vw - 72px)" width="720" height="1018" alt="Mapas de conexões — Da família ao povo" loading="lazy" decoding="async"></a>
+                  <figcaption>Mapas de conexões — Da família ao povo</figcaption>
+                </figure>
+                <figure class="slide">
+                  <a href="assets/editorial-metodo.webp" aria-label="Abrir imagem ampliada: Método das 3 Conexões Bíblicas"><img src="assets/editorial-metodo-720.webp" srcset="assets/editorial-metodo-720.webp 720w, assets/editorial-metodo.webp 1072w" sizes="(min-width: 768px) 410px, calc(100vw - 72px)" width="720" height="1018" alt="Método das 3 Conexões Bíblicas" loading="lazy" decoding="async"></a>
+                  <figcaption>Método das 3 Conexões Bíblicas</figcaption>
+                </figure>
+                <figure class="slide">
+                  <a href="assets/editorial-personagens.webp" aria-label="Abrir imagem ampliada: Personagens — Abraão e Sara"><img src="assets/editorial-personagens-720.webp" srcset="assets/editorial-personagens-720.webp 720w, assets/editorial-personagens.webp 1072w" sizes="(min-width: 768px) 410px, calc(100vw - 72px)" width="720" height="1018" alt="Personagens — Abraão e Sara" loading="lazy" decoding="async"></a>
+                  <figcaption>Personagens — Abraão e Sara <small>Exclusivo do Plano Completo</small></figcaption>
+                </figure>
+                <figure class="slide">
+                  <a href="assets/editorial-geografia.webp" aria-label="Abrir imagem ampliada: Geografia — Canaã e o Egito"><img src="assets/editorial-geografia-720.webp" srcset="assets/editorial-geografia-720.webp 720w, assets/editorial-geografia.webp 1072w" sizes="(min-width: 768px) 410px, calc(100vw - 72px)" width="720" height="1018" alt="Geografia — Canaã e o Egito" loading="lazy" decoding="async"></a>
+                  <figcaption>Geografia — Canaã e o Egito <small>Exclusivo do Plano Completo</small></figcaption>
+                </figure>
+              </div>
+            </div>
       <div class="hero-action">
-        <p class="idea">Um guia visual para compreender a sequência, o contexto e as relações entre os livros com o <strong>Método das 3 Conexões Bíblicas</strong>.</p>
-        <p class="starting">Seu guia digital por <strong>R$ 9,90</strong></p>
-        <a class="button gold" href="#planos">QUERO GARANTIR MEU ACESSO <span aria-hidden="true">↘</span></a>
+        <p class="starting">Guia digital a partir de <strong>R$ 9,90</strong></p>
+        <a class="button gold" href="#planos">QUERO CONHECER OS PLANOS <span aria-hidden="true">↘</span></a>
         <p class="price-note">Pagamento único • Material digital em PDF</p>
         <ul class="trust">
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"/></svg>73 livros abordados.</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/></svg>Cronologia, contexto e conexões.</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>Digital e imprimível.</li>
+          <li>73 livros abordados</li>
+          <li>Método das 3 Conexões Bíblicas</li>
+          <li>Digital e imprimível</li>
         </ul>
       </div>
     </div>
   </section>
   <section class="section wrap demonstration" aria-labelledby="demonstracao">
-    <div class="demo-lead">
-      <div class="section-heading"><p class="eyebrow">Conheça o material por dentro</p><h2 id="demonstracao">Veja o material por dentro.</h2>
-        <p>Passe pelas páginas reais do guia e amplie as que quiser conhecer melhor.</p>
-      </div>
-      <div class="gallery" role="region" aria-label="Amostras da Bíblia Conectada">
-        <div class="controls" hidden>
-          <button type="button" data-step="-1" aria-controls="amostras" aria-label="Página anterior">←</button>
-          <span id="gallery-count" aria-live="polite" aria-atomic="true"></span>
-          <button type="button" data-step="1" aria-controls="amostras" aria-label="Próxima página">→</button>
-        </div>
-        <p class="sample-hint">Deslize para explorar • Toque para ampliar</p>
-        
-        <div class="slides" id="amostras" tabindex="0" aria-label="Páginas demonstrativas">
-          <figure class="slide">
-            <a href="assets/editorial-cronologia.webp" aria-label="Abrir imagem ampliada: Linha do tempo — Origens e famílias"><img src="assets/editorial-cronologia-720.webp" srcset="assets/editorial-cronologia-720.webp 720w, assets/editorial-cronologia.webp 1072w" sizes="(min-width: 1024px) 468px, (min-width: 768px) 46vw, calc(100vw - 40px)" width="720" height="1018" alt="Linha do tempo — Origens e famílias" loading="lazy" decoding="async"></a>
-            <figcaption>Linha do tempo — Origens e famílias</figcaption>
-          </figure>
-          <figure class="slide">
-            <a href="assets/editorial-genesis.webp" aria-label="Abrir imagem ampliada: Livros da Bíblia — Gênesis"><img src="assets/editorial-genesis-720.webp" srcset="assets/editorial-genesis-720.webp 720w, assets/editorial-genesis.webp 1072w" sizes="(min-width: 1024px) 468px, (min-width: 768px) 46vw, calc(100vw - 40px)" width="720" height="1018" alt="Livros da Bíblia — Gênesis" loading="lazy" decoding="async"></a>
-            <figcaption>Livros da Bíblia — Gênesis</figcaption>
-          </figure>
-          <figure class="slide">
-            <a href="assets/editorial-conexoes.webp" aria-label="Abrir imagem ampliada: Mapas de conexões — Da família ao povo"><img src="assets/editorial-conexoes-720.webp" srcset="assets/editorial-conexoes-720.webp 720w, assets/editorial-conexoes.webp 1072w" sizes="(min-width: 1024px) 468px, (min-width: 768px) 46vw, calc(100vw - 40px)" width="720" height="1018" alt="Mapas de conexões — Da família ao povo" loading="lazy" decoding="async"></a>
-            <figcaption>Mapas de conexões — Da família ao povo</figcaption>
-          </figure>
-          <figure class="slide">
-            <a href="assets/editorial-metodo.webp" aria-label="Abrir imagem ampliada: Método das 3 Conexões Bíblicas"><img src="assets/editorial-metodo-720.webp" srcset="assets/editorial-metodo-720.webp 720w, assets/editorial-metodo.webp 1072w" sizes="(min-width: 1024px) 468px, (min-width: 768px) 46vw, calc(100vw - 40px)" width="720" height="1018" alt="Método das 3 Conexões Bíblicas" loading="lazy" decoding="async"></a>
-            <figcaption>Método das 3 Conexões Bíblicas</figcaption>
-          </figure>
-          <figure class="slide">
-            <a href="assets/editorial-personagens.webp" aria-label="Abrir imagem ampliada: Personagens — Abraão e Sara"><img src="assets/editorial-personagens-720.webp" srcset="assets/editorial-personagens-720.webp 720w, assets/editorial-personagens.webp 1072w" sizes="(min-width: 1024px) 468px, (min-width: 768px) 46vw, calc(100vw - 40px)" width="720" height="1018" alt="Personagens — Abraão e Sara" loading="lazy" decoding="async"></a>
-            <figcaption>Personagens — Abraão e Sara <small>Exclusivo do Plano Completo</small></figcaption>
-          </figure>
-          <figure class="slide">
-            <a href="assets/editorial-geografia.webp" aria-label="Abrir imagem ampliada: Geografia — Canaã e o Egito"><img src="assets/editorial-geografia-720.webp" srcset="assets/editorial-geografia-720.webp 720w, assets/editorial-geografia.webp 1072w" sizes="(min-width: 1024px) 468px, (min-width: 768px) 46vw, calc(100vw - 40px)" width="720" height="1018" alt="Geografia — Canaã e o Egito" loading="lazy" decoding="async"></a>
-            <figcaption>Geografia — Canaã e o Egito <small>Exclusivo do Plano Completo</small></figcaption>
-          </figure>
-        </div>
-      </div>
+    <div class="section-heading"><p class="eyebrow">Nosso diferencial</p>
+      <h2 id="demonstracao">Uma leitura. Três formas de entender.</h2>
+      <p>O método ajuda você a situar os acontecimentos, compreender o contexto e perceber relações entre passagens.</p>
     </div>
-    <p class="demo-example"><strong>Exemplo prático:</strong> acompanhe a formação da família de Jacó em Gênesis e sua continuidade na história do povo de Israel em Êxodo. As páginas acima ajudam a visualizar essa passagem da família ao povo.</p>
+    <p class="demo-example"><strong>Exemplo prático:</strong> acompanhe a formação da família de Jacó em Gênesis e sua continuidade na história do povo de Israel em Êxodo. A sequência fica mais clara quando você relaciona o contexto aos acontecimentos.</p>
     <div class="demo-method" aria-labelledby="demo-method-title">
       <h3 id="demo-method-title">Método das 3 Conexões Bíblicas</h3>
       <ul>
