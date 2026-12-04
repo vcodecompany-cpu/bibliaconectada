@@ -1,3 +1,9 @@
+/* Flash promotion ends at midnight Jan 2, 2027 in São Paulo (Jan 1 inclusive). */
+if (Date.now() >= Date.parse('2027-01-02T00:00:00-03:00')) {
+  const flashTitle = document.querySelector('.offer-copy strong');
+  if (flashTitle) flashTitle.textContent = 'GUIA DIGITAL A PARTIR DE R$ 9,90';
+}
+
 'use strict';
 
 const slides = document.querySelector('.slides');

@@ -2015,3 +2015,31 @@ section[aria-labelledby="bonus"] .bonus-closing {
   .mast .offer-message .offer-desktop { display: none; }
   .mast .offer-message .offer-mobile { display: inline; }
 }
+
+/* Compact red flash promotion bar. */
+.mast { background: #b91c1c; border-bottom: 2px solid #d7ae47; }
+.mast .offer-message {
+  display: flex; align-items: center; justify-content: center;
+  gap: .7rem; min-height: var(--offer-height);
+  padding: .34rem .65rem; background: #b91c1c; color: white;
+  font-size: clamp(.69rem, 1.3vw, .85rem); line-height: 1.2;
+  letter-spacing: 0; white-space: nowrap;
+}
+.mast .offer-copy { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; }
+.mast .offer-copy strong { font-weight: 800; }
+.mast .offer-dot { display: block; flex: none; width: .33rem; height: .33rem; background: white; border-radius: 50%; }
+.mast .offer-cta {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  min-height: 1.55rem; padding: .27rem .7rem; border-radius: .2rem;
+  background: white; color: #a51919; font-size: .76rem;
+  font-weight: 800; text-decoration: none;
+}
+.mast .offer-cta:hover { background: #fff2e6; }
+.mast .offer-cta:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media(max-width: 48.99rem) {
+  :root { --offer-height: 34px; }
+  .mast .offer-message { gap: .4rem; padding: .26rem .45rem; font-size: clamp(.57rem, 2.5vw, .78rem); }
+  .mast .offer-copy { gap: .27rem; }
+  .mast .offer-dot { width: .25rem; height: .25rem; }
+  .mast .offer-cta { min-height: 1.5rem; padding: .2rem .42rem; font-size: clamp(.58rem, 2.3vw, .72rem); }
+}

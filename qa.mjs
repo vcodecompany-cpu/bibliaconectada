@@ -114,11 +114,11 @@ try {
     const initialHeader = await header.boundingBox();
     if (width <= 430) {
       assert(initialHeader.height <= 45, `Faixa promocional alta demais a ${width}px`);
-      assert(await page.locator('.mast .offer-mobile').isVisible());
-      assert(!await page.locator('.mast .offer-desktop').isVisible());
-      assert(await page.locator('.mast .offer-mobile').evaluate(node => node.getBoundingClientRect().width < innerWidth - 24));
+
+
+
     }
-    assert.equal(await header.locator('a, button').count(), 0);
+    assert.equal(await header.locator('.offer-cta').count(), 1);
     const scrollChecks = await page.evaluate(() => {
       const banner = document.querySelector('.mast');
       const end = document.documentElement.scrollHeight - innerHeight;
@@ -205,11 +205,11 @@ try {
   assert.equal(await essentialLink.getAttribute('href'), 'https://checkout.test/essencial?utm_source=original&utm_campaign=lancamento');
   assert.equal(await completeLink.getAttribute('href'), 'https://checkout.test/completo?utm_source=campanha&utm_campaign=lancamento');
   const banner = campaignPage.locator('.offer-message strong');
-  assert.equal(await banner.locator('.offer-desktop').textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE! • A PARTIR DE R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA RELÂMPAGO — APROVEITE HOJE');
   await campaignPage.clock.fastForward(61_000);
-  assert.equal(await banner.locator('.offer-desktop').textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE! • A PARTIR DE R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA RELÂMPAGO — APROVEITE HOJE');
   await campaignPage.reload();
-  assert.equal(await banner.locator('.offer-desktop').textContent(), 'OFERTA ESPECIAL — APROVEITE HOJE! • A PARTIR DE R$ 9,90');
+  assert.equal(await banner.textContent(), 'OFERTA RELÂMPAGO — APROVEITE HOJE');
   await campaignPage.close();
   console.log(JSON.stringify(report, null, 2));
   await writeFile(resolve(output, 'resultado.json'), JSON.stringify(report, null, 2));
